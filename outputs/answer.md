@@ -69,11 +69,11 @@
 - 합계: 쿠폰 1,058 + 쿠폰 없음 777 = 1,835 / 가입 경로 합 = 1,835, 824
 - 코호트 인원(824 / 1,835)이 `month-summary` 스킬의 신규 고객 수와 일치
 
-## ⑤ 분석 코드
+## ⑤ 분석 코드 (파이프라인)
 
-- `analysis/cohort_repurchase.py`
-- 실행 (di-pipeline 폴더에서): `C:/Users/shini/anaconda3/python.exe analysis/cohort_repurchase.py`
-- 30일 관찰이 끝난 코호트 중 마지막 두 달을 자동으로 골라 비교한다.
+- 실행 (di-pipeline 폴더에서): `python run_pipeline.py` — 계산 → 자동 점검 → 대시보드 두 개·숫자표를 한 번에 만든다.
+- 공식 정의는 `analysis/definitions.py` 한 곳, 가정값은 `config.py` 한 곳, 계산은 `analysis/metrics.py`(결과 `outputs/metrics.json`).
+- 30일 관찰이 끝난 코호트 중 마지막 두 달을 자동으로 골라 비교한다. 이 문서의 숫자는 2026-10-31 데이터 기준 실행 결과와 같다(`outputs/numbers.md`).
 
 ---
 
@@ -87,7 +87,7 @@
 |---|---:|---:|
 | 20% | 약 2,025원 | 약 214만 원 |
 | 30% | **약 9,384원** | 약 993만 원 |
-| 40% | 약 16,742원 | 약 1,771만 원 |
+| 40% | 약 16,743원 | 약 1,771만 원 |
 
 **더 온 고객:** 9월 신규 구매 고객 1,835명은 6~8월 평균(767명)보다 약 1,068명 많고, 늘어난 수는 모두 소셜 광고 고객이다(다른 채널은 그대로).
 
@@ -97,7 +97,7 @@
 
 **두 번째 구매 적립금:** 3,000원은 재구매율이 +1.6%p(이익률 30%) 오르면 본전. 효과 확인(+5%p)에 약 1,230명(50:50, 약 1.2달) 필요.
 
-분석 코드: `analysis/campaign_value.py`, `analysis/retention_levers.py`, `analysis/behavior_signals.py`, `analysis/rarra_diagnosis.py`
+분석 코드: 모두 `python run_pipeline.py`의 계산(`analysis/metrics.py`)에 들어 있다.
 
 **실험 비용과 기대 효과 (적립금 3,000원, 1,058명, 이익률 30% 가정, 두 번째 주문 평균 65,442원)**
 

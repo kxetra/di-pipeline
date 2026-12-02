@@ -1,0 +1,943 @@
+{
+ "meta": {
+  "data_start": "2026-06-01",
+  "data_end": "2026-10-31",
+  "latest": "2026-09",
+  "default_base": "2026-08",
+  "campaign_codes": [
+   "FALL_FIRST"
+  ],
+  "campaign_start": "2026-09",
+  "margin": 0.3,
+  "reward": 3000,
+  "window_days": 30,
+  "generated_at": "2026-12-03 07:52",
+  "generated_date": "2026-12-03"
+ },
+ "global": {
+  "trend": [
+   {
+    "cohort": "2026-06",
+    "n": 648,
+    "rep": 158,
+    "rate": 24.4
+   },
+   {
+    "cohort": "2026-07",
+    "n": 830,
+    "rep": 219,
+    "rate": 26.4
+   },
+   {
+    "cohort": "2026-08",
+    "n": 824,
+    "rep": 221,
+    "rate": 26.8
+   },
+   {
+    "cohort": "2026-09",
+    "n": 1835,
+    "rep": 307,
+    "rate": 16.7
+   }
+  ],
+  "active": [
+   {
+    "month": "2026-06",
+    "active": 648,
+    "new": 648,
+    "r": null
+   },
+   {
+    "month": "2026-07",
+    "active": 960,
+    "new": 830,
+    "r": 0.201
+   },
+   {
+    "month": "2026-08",
+    "active": 1099,
+    "new": 824,
+    "r": 0.286
+   },
+   {
+    "month": "2026-09",
+    "active": 2164,
+    "new": 1835,
+    "r": 0.299
+   },
+   {
+    "month": "2026-10",
+    "active": 1374,
+    "new": 920,
+    "r": 0.21
+   }
+  ],
+  "ceiling": {
+   "low": 960,
+   "high": 1095
+  },
+  "signups": {
+   "months": [
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10"
+   ],
+   "organic": [
+    622,
+    692,
+    706,
+    699,
+    731
+   ],
+   "search_ad": [
+    465,
+    525,
+    494,
+    490,
+    519
+   ],
+   "referral": [
+    158,
+    200,
+    167,
+    141,
+    151
+   ],
+   "social_ad": [
+    274,
+    270,
+    291,
+    1939,
+    313
+   ]
+  }
+ },
+ "blocks": {
+  "2026-07": {
+   "base": "2026-06",
+   "target": "2026-07",
+   "baseline_months": [
+    "2026-06"
+   ],
+   "campaign": "FALL_FIRST",
+   "cohort": {
+    "base": {
+     "n": 648,
+     "rep": 158,
+     "rate": 24.4
+    },
+    "target": {
+     "n": 830,
+     "rep": 219,
+     "rate": 26.4
+    },
+    "diff_pp": 2.0
+   },
+   "coupon": {
+    "base": {
+     "coupon": {
+      "n": 0,
+      "rep": 0,
+      "rate": null
+     },
+     "none": {
+      "n": 648,
+      "rep": 158,
+      "rate": 24.4
+     }
+    },
+    "target": {
+     "coupon": {
+      "n": 0,
+      "rep": 0,
+      "rate": null
+     },
+     "none": {
+      "n": 830,
+      "rep": 219,
+      "rate": 26.4
+     }
+    }
+   },
+   "coupon_share": {
+    "base": 0.0,
+    "target": 0.0
+   },
+   "channel": {
+    "organic": {
+     "base": {
+      "n": 291,
+      "rep": 85,
+      "rate": 29.2
+     },
+     "target": {
+      "n": 361,
+      "rep": 109,
+      "rate": 30.2
+     }
+    },
+    "search_ad": {
+     "base": {
+      "n": 179,
+      "rep": 45,
+      "rate": 25.1
+     },
+     "target": {
+      "n": 256,
+      "rep": 77,
+      "rate": 30.1
+     }
+    },
+    "referral": {
+     "base": {
+      "n": 78,
+      "rep": 17,
+      "rate": 21.8
+     },
+     "target": {
+      "n": 103,
+      "rep": 29,
+      "rate": 28.2
+     }
+    },
+    "social_ad": {
+     "base": {
+      "n": 100,
+      "rep": 11,
+      "rate": 11.0
+     },
+     "target": {
+      "n": 110,
+      "rep": 4,
+      "rate": 3.6
+     }
+    }
+   },
+   "channel_mix": {
+    "base": {
+     "organic": 44.9,
+     "search_ad": 27.6,
+     "referral": 12.0,
+     "social_ad": 15.4
+    },
+    "target": {
+     "organic": 43.5,
+     "search_ad": 30.8,
+     "referral": 12.4,
+     "social_ad": 13.3
+    }
+   },
+   "target_social_nocoupon": {
+    "n": 110,
+    "rep": 4,
+    "rate": 3.6
+   },
+   "adjusted": {
+    "by_coupon": 26.4,
+    "by_channel": 25.8
+   },
+   "baseline_channel": {
+    "organic": {
+     "n": 291,
+     "rep": 85,
+     "rate": 29.2,
+     "rev_long": 115653
+    },
+    "search_ad": {
+     "n": 179,
+     "rep": 45,
+     "rate": 25.1,
+     "rev_long": 100010
+    },
+    "referral": {
+     "n": 78,
+     "rep": 17,
+     "rate": 21.8,
+     "rev_long": 94433
+    },
+    "social_ad": {
+     "n": 100,
+     "rep": 11,
+     "rate": 11.0,
+     "rev_long": 75541
+    }
+   },
+   "baseline_n": 648,
+   "baseline_new_avg": 648.0,
+   "incremental_new": 182.0,
+   "behavior": {
+    "target_coupon": null,
+    "target_none": {
+     "n": 830,
+     "revisit30": 40.0,
+     "rep30": 26.4,
+     "rv7_yes": {
+      "n": 105,
+      "rep": 86,
+      "rate": 81.9
+     },
+     "rv7_no": {
+      "n": 725,
+      "rep": 133,
+      "rate": 18.3
+     },
+     "rv7_rate": 12.7
+    },
+    "baseline_social": {
+     "n": 100,
+     "revisit30": 27.0,
+     "rep30": 11.0,
+     "rv7_yes": {
+      "n": 9,
+      "rep": 5,
+      "rate": 55.6
+     },
+     "rv7_no": {
+      "n": 91,
+      "rep": 6,
+      "rate": 6.6
+     },
+     "rv7_rate": 9.0
+    },
+    "baseline_other": {
+     "n": 548,
+     "revisit30": 41.2,
+     "rep30": 26.8,
+     "rv7_yes": {
+      "n": 85,
+      "rep": 59,
+      "rate": 69.4
+     },
+     "rv7_no": {
+      "n": 463,
+      "rep": 88,
+      "rate": 19.0
+     },
+     "rv7_rate": 15.5
+    }
+   },
+   "discount_rate": 0.2,
+   "economics": null,
+   "sample_size": null,
+   "crm": null,
+   "timing": {
+    "dist": {
+     "1~7일": 23.8,
+     "8~14일": 20.0,
+     "15~30일": 22.1,
+     "31~60일": 16.7,
+     "61~90일": 8.8,
+     "91일~": 8.8
+    },
+    "within_14": 43.8,
+    "within_30": 65.8,
+    "median_by_cat": {
+     "바디": 13.9,
+     "생활": 17.8,
+     "헤어": 19.0,
+     "스킨케어": 19.1,
+     "메이크업": 24.2
+    }
+   },
+   "commentary": null
+  },
+  "2026-08": {
+   "base": "2026-07",
+   "target": "2026-08",
+   "baseline_months": [
+    "2026-06",
+    "2026-07"
+   ],
+   "campaign": "FALL_FIRST",
+   "cohort": {
+    "base": {
+     "n": 830,
+     "rep": 219,
+     "rate": 26.4
+    },
+    "target": {
+     "n": 824,
+     "rep": 221,
+     "rate": 26.8
+    },
+    "diff_pp": 0.4
+   },
+   "coupon": {
+    "base": {
+     "coupon": {
+      "n": 0,
+      "rep": 0,
+      "rate": null
+     },
+     "none": {
+      "n": 830,
+      "rep": 219,
+      "rate": 26.4
+     }
+    },
+    "target": {
+     "coupon": {
+      "n": 0,
+      "rep": 0,
+      "rate": null
+     },
+     "none": {
+      "n": 824,
+      "rep": 221,
+      "rate": 26.8
+     }
+    }
+   },
+   "coupon_share": {
+    "base": 0.0,
+    "target": 0.0
+   },
+   "channel": {
+    "organic": {
+     "base": {
+      "n": 361,
+      "rep": 109,
+      "rate": 30.2
+     },
+     "target": {
+      "n": 397,
+      "rep": 109,
+      "rate": 27.5
+     }
+    },
+    "search_ad": {
+     "base": {
+      "n": 256,
+      "rep": 77,
+      "rate": 30.1
+     },
+     "target": {
+      "n": 237,
+      "rep": 66,
+      "rate": 27.8
+     }
+    },
+    "referral": {
+     "base": {
+      "n": 103,
+      "rep": 29,
+      "rate": 28.2
+     },
+     "target": {
+      "n": 80,
+      "rep": 27,
+      "rate": 33.8
+     }
+    },
+    "social_ad": {
+     "base": {
+      "n": 110,
+      "rep": 4,
+      "rate": 3.6
+     },
+     "target": {
+      "n": 110,
+      "rep": 19,
+      "rate": 17.3
+     }
+    }
+   },
+   "channel_mix": {
+    "base": {
+     "organic": 43.5,
+     "search_ad": 30.8,
+     "referral": 12.4,
+     "social_ad": 13.3
+    },
+    "target": {
+     "organic": 48.2,
+     "search_ad": 28.8,
+     "referral": 9.7,
+     "social_ad": 13.3
+    }
+   },
+   "target_social_nocoupon": {
+    "n": 110,
+    "rep": 19,
+    "rate": 17.3
+   },
+   "adjusted": {
+    "by_coupon": 26.8,
+    "by_channel": 27.0
+   },
+   "baseline_channel": {
+    "organic": {
+     "n": 652,
+     "rep": 194,
+     "rate": 29.8,
+     "rev_long": 114919
+    },
+    "search_ad": {
+     "n": 435,
+     "rep": 122,
+     "rate": 28.0,
+     "rev_long": 107406
+    },
+    "referral": {
+     "n": 181,
+     "rep": 46,
+     "rate": 25.4,
+     "rev_long": 94771
+    },
+    "social_ad": {
+     "n": 210,
+     "rep": 15,
+     "rate": 7.1,
+     "rev_long": 70912
+    }
+   },
+   "baseline_n": 1478,
+   "baseline_new_avg": 739.0,
+   "incremental_new": 85.0,
+   "behavior": {
+    "target_coupon": null,
+    "target_none": {
+     "n": 824,
+     "revisit30": 40.4,
+     "rep30": 26.8,
+     "rv7_yes": {
+      "n": 106,
+      "rep": 94,
+      "rate": 88.7
+     },
+     "rv7_no": {
+      "n": 718,
+      "rep": 127,
+      "rate": 17.7
+     },
+     "rv7_rate": 12.9
+    },
+    "baseline_social": {
+     "n": 210,
+     "revisit30": 23.8,
+     "rep30": 7.1,
+     "rv7_yes": {
+      "n": 14,
+      "rep": 7,
+      "rate": 50.0
+     },
+     "rv7_no": {
+      "n": 196,
+      "rep": 8,
+      "rate": 4.1
+     },
+     "rv7_rate": 6.7
+    },
+    "baseline_other": {
+     "n": 1268,
+     "revisit30": 42.2,
+     "rep30": 28.5,
+     "rv7_yes": {
+      "n": 185,
+      "rep": 143,
+      "rate": 77.3
+     },
+     "rv7_no": {
+      "n": 1083,
+      "rep": 219,
+      "rate": 20.2
+     },
+     "rv7_rate": 14.6
+    }
+   },
+   "discount_rate": 0.2,
+   "economics": null,
+   "sample_size": null,
+   "crm": null,
+   "timing": {
+    "dist": {
+     "1~7일": 24.0,
+     "8~14일": 19.4,
+     "15~30일": 23.7,
+     "31~60일": 18.5,
+     "61~90일": 8.0,
+     "91일~": 6.4
+    },
+    "within_14": 43.4,
+    "within_30": 67.1,
+    "median_by_cat": {
+     "바디": 14.1,
+     "생활": 14.4,
+     "헤어": 14.4,
+     "스킨케어": 18.0,
+     "메이크업": 22.7
+    }
+   },
+   "commentary": null
+  },
+  "2026-09": {
+   "base": "2026-08",
+   "target": "2026-09",
+   "baseline_months": [
+    "2026-06",
+    "2026-07",
+    "2026-08"
+   ],
+   "campaign": "FALL_FIRST",
+   "cohort": {
+    "base": {
+     "n": 824,
+     "rep": 221,
+     "rate": 26.8
+    },
+    "target": {
+     "n": 1835,
+     "rep": 307,
+     "rate": 16.7
+    },
+    "diff_pp": -10.1
+   },
+   "coupon": {
+    "base": {
+     "coupon": {
+      "n": 0,
+      "rep": 0,
+      "rate": null
+     },
+     "none": {
+      "n": 824,
+      "rep": 221,
+      "rate": 26.8
+     }
+    },
+    "target": {
+     "coupon": {
+      "n": 1058,
+      "rep": 91,
+      "rate": 8.6
+     },
+     "none": {
+      "n": 777,
+      "rep": 216,
+      "rate": 27.8
+     }
+    }
+   },
+   "coupon_share": {
+    "base": 0.0,
+    "target": 57.7
+   },
+   "channel": {
+    "organic": {
+     "base": {
+      "n": 397,
+      "rep": 109,
+      "rate": 27.5
+     },
+     "target": {
+      "n": 352,
+      "rep": 101,
+      "rate": 28.7
+     }
+    },
+    "search_ad": {
+     "base": {
+      "n": 237,
+      "rep": 66,
+      "rate": 27.8
+     },
+     "target": {
+      "n": 223,
+      "rep": 70,
+      "rate": 31.4
+     }
+    },
+    "referral": {
+     "base": {
+      "n": 80,
+      "rep": 27,
+      "rate": 33.8
+     },
+     "target": {
+      "n": 85,
+      "rep": 32,
+      "rate": 37.6
+     }
+    },
+    "social_ad": {
+     "base": {
+      "n": 110,
+      "rep": 19,
+      "rate": 17.3
+     },
+     "target": {
+      "n": 1175,
+      "rep": 104,
+      "rate": 8.9
+     }
+    }
+   },
+   "channel_mix": {
+    "base": {
+     "organic": 48.2,
+     "search_ad": 28.8,
+     "referral": 9.7,
+     "social_ad": 13.3
+    },
+    "target": {
+     "organic": 19.2,
+     "search_ad": 12.2,
+     "referral": 4.6,
+     "social_ad": 64.0
+    }
+   },
+   "target_social_nocoupon": {
+    "n": 117,
+    "rep": 13,
+    "rate": 11.1
+   },
+   "adjusted": {
+    "by_coupon": 27.8,
+    "by_channel": 27.7
+   },
+   "baseline_channel": {
+    "organic": {
+     "n": 1049,
+     "rep": 303,
+     "rate": 28.9,
+     "rev_long": 109700
+    },
+    "search_ad": {
+     "n": 672,
+     "rep": 188,
+     "rate": 28.0,
+     "rev_long": 103046
+    },
+    "referral": {
+     "n": 261,
+     "rep": 73,
+     "rate": 28.0,
+     "rev_long": 103561
+    },
+    "social_ad": {
+     "n": 320,
+     "rep": 34,
+     "rate": 10.6,
+     "rev_long": 76119
+    }
+   },
+   "baseline_n": 2302,
+   "baseline_new_avg": 767.3,
+   "incremental_new": 1067.7,
+   "behavior": {
+    "target_coupon": {
+     "n": 1058,
+     "revisit30": 25.6,
+     "rep30": 8.6,
+     "rv7_yes": {
+      "n": 87,
+      "rep": 43,
+      "rate": 49.4
+     },
+     "rv7_no": {
+      "n": 971,
+      "rep": 48,
+      "rate": 4.9
+     },
+     "rv7_rate": 8.2
+    },
+    "target_none": {
+     "n": 777,
+     "revisit30": 40.8,
+     "rep30": 27.8,
+     "rv7_yes": {
+      "n": 119,
+      "rep": 83,
+      "rate": 69.7
+     },
+     "rv7_no": {
+      "n": 658,
+      "rep": 133,
+      "rate": 20.2
+     },
+     "rv7_rate": 15.3
+    },
+    "baseline_social": {
+     "n": 320,
+     "revisit30": 25.0,
+     "rep30": 10.6,
+     "rv7_yes": {
+      "n": 25,
+      "rep": 17,
+      "rate": 68.0
+     },
+     "rv7_no": {
+      "n": 295,
+      "rep": 17,
+      "rate": 5.8
+     },
+     "rv7_rate": 7.8
+    },
+    "baseline_other": {
+     "n": 1982,
+     "revisit30": 42.3,
+     "rep30": 28.5,
+     "rv7_yes": {
+      "n": 280,
+      "rep": 227,
+      "rate": 81.1
+     },
+     "rv7_no": {
+      "n": 1702,
+      "rep": 337,
+      "rate": 19.8
+     },
+     "rv7_rate": 14.1
+    }
+   },
+   "discount_rate": 0.2,
+   "economics": {
+    "n": 1058,
+    "first_avg": 50773,
+    "list_price": 63466,
+    "discount_amt": 12693,
+    "later_avg": 10123,
+    "cum_avg": 60896,
+    "breakeven_ad_cost": {
+     "20": 2025,
+     "30": 9384,
+     "40": 16743
+    },
+    "experiment": {
+     "second_avg": 65442,
+     "second_median": 52700,
+     "breakeven_pp": 1.6,
+     "breakeven_rate": 10.2,
+     "rows": [
+      {
+       "lift_pp": 1.6,
+       "cost": 322241,
+       "gain": 322241,
+       "net": 0
+      },
+      {
+       "lift_pp": 3.0,
+       "cost": 368220,
+       "gain": 623136,
+       "net": 254916
+      },
+      {
+       "lift_pp": 5.0,
+       "cost": 431700,
+       "gain": 1038561,
+       "net": 606861
+      }
+     ],
+     "rejected_pp_at_min_margin": 27.9
+    }
+   },
+   "sample_size": [
+    {
+     "lift_pp": 2,
+     "per_group": 3403
+    },
+    {
+     "lift_pp": 3,
+     "per_group": 1580
+    },
+    {
+     "lift_pp": 5,
+     "per_group": 616
+    },
+    {
+     "lift_pp": 8,
+     "per_group": 267
+    }
+   ],
+   "crm": {
+    "coupon_n": 1058,
+    "not_revisited_7d": 971,
+    "first_cat_mix": {
+     "스킨케어": 30.2,
+     "메이크업": 21.3,
+     "헤어": 18.6,
+     "바디": 16.7,
+     "생활": 13.1
+    }
+   },
+   "timing": {
+    "dist": {
+     "1~7일": 25.6,
+     "8~14일": 20.8,
+     "15~30일": 23.1,
+     "31~60일": 18.9,
+     "61~90일": 7.4,
+     "91일~": 4.2
+    },
+    "within_14": 46.3,
+    "within_30": 69.5,
+    "median_by_cat": {
+     "바디": 11.1,
+     "생활": 14.7,
+     "헤어": 15.1,
+     "스킨케어": 16.0,
+     "메이크업": 17.8
+    }
+   },
+   "commentary": {
+    "author": "박근아",
+    "written": "2026-12-02",
+    "headline": "재구매 하락은 사실이지만, 원인은 캠페인이 데려온 고객층입니다. 캠페인은 계속하되 6주 실험을 붙입니다.",
+    "qa": [
+     {
+      "q": "9월 고객이 정말 재구매를 덜 하는가?",
+      "a": "네, 사실입니다.",
+      "detail": "9월 신규 고객의 30일 재구매율은 16.7%로 8월(26.8%)보다 10.1%p 낮습니다."
+     },
+     {
+      "q": "왜 그런가?",
+      "a": "들어온 고객의 구성이 달라졌습니다.",
+      "detail": "재구매율이 원래 낮은 소셜 광고 고객이 쿠폰으로 대거 들어와 평균을 낮췄습니다. 구성을 8월과 맞추면 9월도 27.7%입니다."
+     },
+     {
+      "q": "캠페인을 계속해야 하나?",
+      "a": "계속하되, 조건을 붙입니다.",
+      "detail": "6주 재구매 실험을 하고, 미리 정한 기준에 못 미치면 규모를 줄입니다."
+     }
+    ],
+    "insight_what": "9월 고객 전체가 나빠진 것이 아닙니다. 재구매율 8.6%인 쿠폰 고객이 57.7%로 절반을 넘어 평균을 끌어내렸습니다.",
+    "insight_why": "원인은 쿠폰보다 소셜 광고가 데려오는 고객층입니다(캠페인 전에도 소셜 10.6%, 다른 경로 28.0~28.9%). 쿠폰 금액을 키우기보다 광고 대상과 재방문 장치를 시험하고, 첫 7일 재방문으로 효과를 빨리 읽어야 합니다.",
+    "decision": [
+     {
+      "what": "두 번째 구매 적립금 실험",
+      "sub": "3,000원 · 사라지는(14일) / 쌓이는(기한 없음) / 없음(대조군)",
+      "why": "쿠폰 고객을 다시 오게 할 수 있는지 확인. 재구매 +1.6%p면 본전, +5%p면 약 61만 원 이익",
+      "who": "CRM팀 · 다음 달 첫 주",
+      "kind": "do"
+     },
+     {
+      "what": "소셜 광고 대상 실험",
+      "sub": "넓은 대상 / 재구매 고객과 비슷한 대상",
+      "why": "원인이 소셜 광고 고객층이기 때문. 신규 고객이 평소(월 767명) 아래로 떨어지지 않는지 함께 본다",
+      "who": "마케팅팀 · 같은 기간",
+      "kind": "do"
+     },
+     {
+      "what": "중단 기준",
+      "sub": "",
+      "why": "7일 재방문이 대조군보다 오르지 않거나, 1인당 광고비가 9,384원을 넘으면 규모를 줄인다",
+      "who": "데이터 담당 · 매주, 6주차 결정",
+      "kind": "stop"
+     },
+     {
+      "what": "권하지 않는 안",
+      "sub": "",
+      "why": "쿠폰을 10,000원으로 올리기. 이익률 20%면 재구매율이 27.9%p 올라야 본전",
+      "who": "필요한 자료: 재무팀 광고비·이익률",
+      "kind": "no"
+     }
+    ],
+    "limits": "광고비·원가 자료가 없어 손익은 기준선까지(이익률 30% 가정). 쿠폰 고객이 모두 소셜 가입자이고 9월 소셜 비쿠폰 고객이 적어 캠페인 전과 비교해 효과를 일부만 나눔. 재구매는 30일까지만 관찰.",
+    "crm_headline": "첫 구매 후 7일 안에 다시 오지 않은 쿠폰 고객이 1순위 대상입니다. 두 번째 구매의 절반 가까이가 14일 안에 일어나므로 첫 구매 후 3~7일에 연락합니다."
+   }
+  }
+ }
+}

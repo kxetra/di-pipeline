@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>책임자 대시보드 · 재구매 파이프라인</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+:root{--k900:#1B1D26;--k800:#262A36;--k700:#363B4A;--k500:#5E6478;--k200:#D9DCE5;--k100:#ECEEF3;--k50:#F6F7FA;
+--a:#A58BEA;--a-d:#5B3FB0;--a-l:#F1ECFD;--ok:#2E7D5B;--warn:#B7791F;--bad:#C23B4B;--ink:#1B1D26;--ink2:#353A48;--bg:#F4F5F8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6}
+b{font-weight:700}
+.wrap{max-width:1440px;margin:0 auto;padding:16px 18px 30px;display:flex;flex-direction:column;gap:14px}
+.head{background:linear-gradient(115deg,var(--k900),var(--k700));color:#fff;border-radius:14px;padding:18px 22px}
+.head .meta{font-size:13px;color:#C9CDDA;margin-bottom:6px}.head .meta b{color:#fff}
+.head h1{font-size:22px;font-weight:800}
+.head .theme{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.head .theme div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px 12px;font-size:13px}
+.head .theme div b{display:block;color:var(--a);font-size:12.5px;margin-bottom:2px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;padding:8px 0}
+.nav a{font-size:13px;font-weight:800;color:var(--k800);background:#fff;border:1px solid var(--k200);border-radius:999px;padding:5px 12px;text-decoration:none}
+.nav a:hover{border-color:var(--a);color:var(--a-d)}
+.sec{background:#fff;border-radius:14px;border:1px solid var(--k200);overflow:hidden}
+.band{background:var(--k800);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.band .no{width:30px;height:30px;border-radius:8px;background:var(--a);color:var(--k900);font-weight:800;display:flex;align-items:center;justify-content:center}
+.band .h{font-size:18px;font-weight:800}.band .s{font-size:14px;color:#C9CDDA}
+.body{padding:16px 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{border:1px solid var(--k200);border-radius:12px;padding:12px 14px;background:var(--k50)}
+.card h3{font-size:14.5px;font-weight:800;margin-bottom:6px}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.st-pass{background:var(--ok);color:#fff}.st-warn{background:var(--warn);color:#fff}.st-fail{background:var(--bad);color:#fff}
+/* 절차 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{border:1px solid var(--k200);border-radius:12px;padding:10px 12px;background:#fff;position:relative}
+.step .n{font-size:12px;font-weight:800;color:var(--a-d)}.step h4{font-size:14px;font-weight:800;margin:2px 0 4px}
+.step p{font-size:12.5px;color:var(--ink2)}.step .out{margin-top:6px;font-size:12px;color:var(--k500)}
+.step.fix{border:2px solid var(--a);background:var(--a-l)}
+.step.who-me .n::after{content:" · 근아 님이 이끎";color:var(--k500);font-weight:700}
+/* 답 */
+.ans .q{font-weight:800;color:var(--a-d);font-size:13px}.ans .a{font-weight:800;font-size:15px;margin:2px 0}.ans p{font-size:13px;color:var(--ink2)}
+.link{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;color:var(--a-d)}
+/* 파이프라인 */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:12px}
+.flow div{background:var(--a-l);border:1px solid var(--a);border-radius:10px;padding:9px 10px;font-size:12.5px;position:relative}
+.flow div b{display:block;color:var(--a-d)}
+.flow div:not(:last-child)::after{content:"";position:absolute;right:-10px;top:50%;transform:translateY(-50%);border-left:9px solid var(--a);border-top:8px solid transparent;border-bottom:8px solid transparent}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--k100);color:var(--k800);text-align:left;padding:6px 9px;font-size:12.5px}
+td{padding:7px 9px;border-bottom:1px solid var(--k100);vertical-align:top;color:var(--ink2)}
+td.k{font-weight:800;color:var(--k800);white-space:nowrap;width:160px}
+/* 코드 */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{font:inherit;font-size:13px;font-weight:800;border:1px solid var(--k200);background:#fff;border-radius:8px;padding:5px 11px;cursor:pointer;color:var(--k800)}
+.tabs button.on{background:var(--k800);color:#fff;border-color:var(--k800)}
+.cfile{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
+.code{background:#FBFBFD;border:1px solid var(--k200);border-radius:10px;font-family:'D2Coding','Consolas',monospace;font-size:12.5px;max-height:640px;overflow:auto}
+.ln{display:grid;grid-template-columns:44px 1fr;white-space:pre;line-height:1.55}
+.ln .no{color:#9AA0B2;text-align:right;padding-right:10px;user-select:none;border-right:1px solid var(--k100)}
+.ln .tx{padding-left:10px}
+.ln.hl{background:var(--hlbg)}.ln.hl .no{color:var(--hlfg);font-weight:800;border-right:3px solid var(--hlfg)}
+.kw{color:#7C3AED;font-weight:700}.st{color:#15803D}.cm{color:#7A869A;font-style:italic}.nu{color:#B45309}.fn{color:#1D4ED8;font-weight:700}
+.badge{display:inline-flex;width:18px;height:18px;border-radius:5px;font-size:11px;font-weight:800;color:#fff;align-items:center;justify-content:center;margin-left:6px;background:var(--hlfg)}
+.notes{display:flex;flex-direction:column;gap:8px;max-height:640px;overflow:auto}
+.note{border-left:5px solid var(--hlfg);background:var(--hlbg);border-radius:0 10px 10px 0;padding:8px 11px;cursor:pointer}
+.note .t{font-weight:800;font-size:13.5px}.note .t span{font-size:11.5px;color:var(--k500);font-weight:700;margin-left:6px}
+.note .r,.note .w{font-size:12.5px;color:var(--ink2)}.note .w b,.note .r b{color:var(--k800)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.legend span{font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;border-left:4px solid var(--hlfg);background:var(--hlbg)}
+.fsum{font-size:13.5px;margin-bottom:8px;color:var(--ink2)}
+.md table{margin:8px 0}.md h1{font-size:17px;margin-bottom:6px}.md h2{font-size:15px;margin:12px 0 6px}.md p,.md li{font-size:13.5px;color:var(--ink2)}.md ul{padding-left:20px}.md blockquote{border-left:4px solid var(--a);padding-left:10px;color:var(--k500);margin:6px 0}
+@media (max-width:1100px){.grid2,.grid3,.steps,.flow,.cfile,.head .theme{grid-template-columns:1fr}.flow div::after{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const DATA = __DATA__;
+const CHECKS = __CHECKS__;
+const CODE = __CODE__;
+const LIT = __LIT__;
+const NEXT = __NEXT__;
+</script>
+<script>
+const P=v=>v==null?'-':v.toFixed(1)+'%', N=v=>v==null?'-':Math.round(v).toLocaleString(), W=v=>v==null?'-':Math.round(v).toLocaleString()+'원';
+const M=s=>Number(s.slice(5))+'월';
+const D8=s=>{const [y,m,d]=s.split('-');return `${y}년 ${Number(m)}월 ${Number(d)}일`;};
+const ST={pass:'통과',warn:'확인 필요',fail:'실패'};
+const KIND={setup:['설정','#EEF2FF','#4F46E5'],rule:['공식 정의','#F3ECFF','#7C3AED'],calc:['계산','#E8F4FD','#0369A1'],check:['점검','#FEF6E0','#B45309'],io:['읽기·쓰기','#EAF7F0','#15803D'],flow:['실행 순서','#FDECF3','#BE185D']};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const KW=/\b(def|return|import|from|as|for|in|if|else|elif|not|and|or|is|None|True|False|with|lambda|try|except|raise|pass|class|while|print)\b/g;
+
+function hl(line,state){ // 아주 가벼운 파이썬 색칠: 키워드·문자열·주석·숫자·함수 이름
+  let s=esc(line);
+  if(state.doc){ if(line.includes('"""')) state.doc=false; return `<span class="cm">${s}</span>`; }
+  if(line.trim().startsWith('"""')){ if((line.match(/"""/g)||[]).length===1) state.doc=true; return `<span class="cm">${s}</span>`; }
+  const ci=s.indexOf('#'); let comment='';
+  if(ci>=0 && !/["']/.test(s.slice(0,ci))){ comment=`<span class="cm">${s.slice(ci)}</span>`; s=s.slice(0,ci); }
+  const parts=s.split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/);
+  s=parts.map((p,i)=>i%2?`<span class="st">${p}</span>`:p.replace(/\bdef (\w+)/g,'<span class="kw">def</span> <span class="fn">$1</span>').replace(KW,m=>m==='def'?m:`<span class="kw">${m}</span>`).replace(/\b(\d+\.?\d*)\b/g,'<span class="nu">$1</span>')).join('');
+  return s+comment;
+}
+
+function codeView(i){
+  const f=CODE[i]; const lines=f.text.split('\n'); const mark={};
+  f.notes.forEach((n,k)=>{for(let l=n.line;l<n.line+n.span;l++) mark[l]={k:k+1,kind:n.kind};});
+  const st={doc:false};
+  const rows=lines.map((t,idx)=>{const L=idx+1,m=mark[L],c=m?KIND[m.kind]:null;
+    return `<div class="ln ${m?'hl':''}" id="L${i}_${L}" ${c?`style="--hlbg:${c[1]};--hlfg:${c[2]}"`:''}><span class="no">${L}</span><span class="tx">${hl(t,st)}${m&&mark[L-1]?.k!==m.k?`<span class="badge">${m.k}</span>`:''}</span></div>`;}).join('');
+  const notes=f.notes.map((n,k)=>{const c=KIND[n.kind];return `<div class="note" style="--hlbg:${c[1]};--hlfg:${c[2]}" onclick="document.getElementById('L${i}_${n.line}').scrollIntoView({block:'center',behavior:'smooth'})">
+    <div class="t"><span class="badge" style="margin:0 6px 0 0">${k+1}</span>${n.title}<span>${c[0]} · ${n.line}줄</span></div><div class="r"><b>무엇을</b> ${n.role}</div><div class="w"><b>왜</b> ${n.why}</div></div>`;}).join('');
+  document.getElementById('codebox').innerHTML=`<div class="fsum"><b>${f.file}</b> · ${f.title} · ${lines.length}줄 — ${f.summary}</div>
+    <div class="cfile"><div class="code">${rows}</div><div class="notes">${notes}</div></div>`;
+  document.querySelectorAll('.tabs button').forEach((b,k)=>b.classList.toggle('on',k===i));
+}
+
+function render(){
+  const m=DATA.meta, b=DATA.blocks[m.latest], cm=b.commentary, T=M(m.latest), B=M(m.default_base);
+  const cp=b.coupon.target, beh=b.behavior.target_coupon, eco=b.economics, exp=eco&&eco.experiment, tm=b.timing;
+  const total=CODE.reduce((s,f)=>s+f.text.split('\n').length,0);
+  document.getElementById('app').innerHTML=`
+  <div class="head"><div class="meta">작성자 <b>AI 데이터 인텔리전스 박근아</b> · 작성일 ${D8(cm?cm.written:m.generated_date)} · 데이터 ${m.data_start} ~ ${m.data_end} (모두마켓) · 책임자용, 공개하지 않음</div>
+    <h1>책임자 대시보드: 매달 같은 질문에 답하는 재구매 파이프라인</h1>
+    <div class="theme"><div><b>이 일의 주제</b>마케팅팀장은 매달 같은 질문을 다시 받아 볼 생각이다 → 새 데이터가 들어오면 다시 돌아 대시보드를 갱신하는 파이프라인</div>
+      <div><b>답해야 할 사람</b>마케팅팀장(캠페인을 계속할까?), 고객관리 담당자(누구에게, 언제, 무엇을?)</div>
+      <div><b>지금 상태</b>최신 비교 ${B} → ${T} · 자동 점검 <span class="tag st-${CHECKS.status}">${ST[CHECKS.status]}</span> · 해석 ${cm?'있음':'갱신 필요'}</div></div></div>
+  <nav class="nav"><a href="#s1">1 완료의 정의</a><a href="#s2">2 작업 절차</a><a href="#s3">3 마케팅팀장에게</a><a href="#s4">4 고객관리 담당자에게</a><a href="#s5">5 파이프라인 구조와 상태</a><a href="#s6">6 재실행 시험</a><a href="#s7">7 코드 읽기</a><a href="#s8">8 코드 문해력</a></nav>
+
+  <div class="sec" id="s1"><div class="band"><span class="no">1</span><span class="h">완료의 정의</span><span class="s">무엇을 갖추면 끝인가 · 정확성 + 운영 조건</span></div><div class="body"><table><thead><tr><th>#</th><th>조건</th><th>어떻게 지키나</th><th>상태</th></tr></thead><tbody>
+    <tr><td>1</td><td class="k">숫자는 코드가 만든다</td><td>대시보드 세 개와 숫자표는 metrics.json에서 만들어진다. 화면에 손으로 적은 숫자 없음</td><td><span class="tag st-pass">통과</span></td></tr>
+    <tr><td>2</td><td class="k">명령 하나</td><td><code>python run_pipeline.py</code> → 계산 → 점검 → 화면</td><td><span class="tag st-pass">통과</span></td></tr>
+    <tr><td>3</td><td class="k">다음 달에도 맞는다</td><td>비교 달·캠페인·할인율·데이터 끝을 데이터에서 정한다. 11월 데이터 재실행 시험(6절)</td><td><span class="tag st-pass">통과</span></td></tr>
+    <tr><td>4</td><td class="k">다른 사람도 돌린다</td><td>가정값은 config.py, 정의는 definitions.py 한 곳, 실행법은 README</td><td><span class="tag st-pass">통과</span></td></tr>
+    <tr><td>5</td><td class="k">해석과 숫자 분리</td><td>해석은 commentary.py에 달마다 사람이 쓴다. 없으면 화면에 "해석 갱신 필요"</td><td><span class="tag st-${cm?'pass':'warn'}">${cm?'통과':'확인 필요'}</span></td></tr>
+    <tr><td>6</td><td class="k">메모 숫자 = 계산</td><td>자동 점검이 메모의 숫자를 계산 결과와 대조</td><td><span class="tag st-${(CHECKS.items.find(x=>x.name.startsWith('메모'))||{status:'warn'}).status}">${ST[(CHECKS.items.find(x=>x.name.startsWith('메모'))||{status:'warn'}).status]}</span></td></tr></tbody></table></div></div>
+
+  <div class="sec" id="s2"><div class="band"><span class="no">2</span><span class="h">작업 절차</span><span class="s">질문에서 파이프라인까지, 무엇을 왜 했고 무엇이 나왔나</span></div><div class="body"><div class="steps">
+    <div class="step"><div class="n">1 질문 이해</div><h4>무엇을 정해야 하나</h4><p>마케팅팀장: 9월 신규 고객이 재구매를 덜 하나, 왜, 캠페인을 계속할까. 매달 같은 질문.</p><div class="out">input/context.md</div></div>
+    <div class="step"><div class="n">2 데이터 파악</div><h4>파일 5개, 한 행의 뜻</h4><p>customer_id는 주문마다 새로 생긴다 → 회원(member_id)으로 센다. 3,600만 원 이상 주문과 취소 전표 발견.</p><div class="out">/data:explore-data</div></div>
+    <div class="step"><div class="n">3 정의</div><h4>공식 정의를 코드로</h4><p>유효 주문, 회원 기준 고객, 첫 구매 월 코호트, 30일 재구매, 관찰이 끝난 달만 비교.</p><div class="out">analysis/definitions.py</div></div>
+    <div class="step"><div class="n">4 사실 확인</div><h4>정말인가</h4><p>${B} ${P(b.cohort.base.rate)} → ${T} ${P(b.cohort.target.rate)}. 다른 방법으로 다시 세어 일치.</p><div class="out">그림·KPI, 점검</div></div>
+    <div class="step who-me"><div class="n">5 원인: 구성</div><h4>누가 끌어내렸나</h4><p>쿠폰 고객 ${P(b.coupon_share.target)}, 재구매 ${P(cp.coupon.rate)}. 구성을 맞추면 ${P(b.adjusted.by_channel)}.</p><div class="out">구성 보정(핵심 근거)</div></div>
+    <div class="step who-me"><div class="n">6 구조: RARRA·천장</div><h4>성장 구조로 보면</h4><p>유지부터 거꾸로 진단. 월 활성 고객 천장 약 ${DATA.global.ceiling?N(DATA.global.ceiling.low)+'~'+N(DATA.global.ceiling.high):'-'}명.</p><div class="out">참고/성장진단_RARRA_S곡선.md</div></div>
+    <div class="step who-me"><div class="n">7 행동·심리</div><h4>왜 다시 안 오나</h4><p>자기 선택 가설 지지. 첫 7일 재방문 ${beh?P(beh.rv7_yes.rate)+' vs '+P(beh.rv7_no.rate):'-'} (상관).</p><div class="out">재방문(행동 로그)</div></div>
+    <div class="step who-me"><div class="n">8 손익</div><h4>남는가</h4><p>할인 ${Math.round(b.discount_rate*100)}% 발견. 1인당 광고비 손익분기 ${eco?W(eco.breakeven_ad_cost['30']):'-'}(이익률 30%).</p><div class="out">config.py 가정값</div></div>
+    <div class="step who-me"><div class="n">9 제안 (근아 님 결정)</div><h4>계속 + 6주 실험</h4><p>적립금(사라지는 vs 쌓이는, YES24 경험에서) + 광고 대상 실험 + 중단 기준.</p><div class="out">memo.md</div></div>
+    <div class="step"><div class="n">10 두 사람에게 답</div><h4>보는 사람마다 다르게</h4><p>마케팅팀장: 왜, 그래서 예산은. 고객관리: 누구에게, 언제, 무엇을.</p><div class="out">dashboard.html, dashboard_2.html</div></div>
+    <div class="step fix who-me"><div class="n">11 바로잡기: 파이프라인</div><h4>주제에 맞게 다시 짬</h4><p>12/2 판은 9월을 박고 숫자를 손으로 적어 주제(매달, 다시 돌림)에 맞지 않았다. 실습 4 뒤 다음 단계로 넘어가기 전에 근아 님이 발견.</p><div class="out">진행 기록 4-9 (사고 기록)</div></div>
+    <div class="step"><div class="n">12 재실행 시험</div><h4>다음 달에도 맞나</h4><p>11월 데이터 → 9월 → 10월로 자동 전환, "해석 갱신 필요" 경고.</p><div class="out">rerun_test.md (6절)</div></div>
+  </div></div></div>
+
+  <div class="sec" id="s3"><div class="band"><span class="no">3</span><span class="h">마케팅팀장에게 답할 것</span><span class="s">${B} → ${T}</span></div><div class="body"><div class="grid3">
+    ${(cm?cm.qa:[]).map(x=>`<div class="card ans"><div class="q">${x.q}</div><div class="a">${x.a}</div><p>${x.detail}</p></div>`).join('')||'<div class="card">해석 갱신 필요</div>'}</div>
+    <a class="link" href="dashboard.html">마케팅팀장용 대시보드 열기</a> · <a class="link" href="memo.md">메모(memo.md)</a></div></div>
+
+  <div class="sec" id="s4"><div class="band"><span class="no">4</span><span class="h">고객관리 담당자에게 답할 것</span><span class="s">누구에게, 언제, 무엇을</span></div><div class="body"><div class="grid3">
+    <div class="card ans"><div class="q">누구에게?</div><div class="a">7일 안에 재방문하지 않은 쿠폰 고객</div><p>${T} 기준 ${b.crm?N(b.crm.not_revisited_7d)+'명':'-'}. 이들의 30일 재구매율 ${beh?P(beh.rv7_no.rate):'-'}.</p></div>
+    <div class="card ans"><div class="q">언제?</div><div class="a">첫 구매 후 3~7일</div><p>두 번째 구매는 7일 안에 ${tm?P(tm.dist['1~7일']):'-'}, 14일 안에 ${tm?P(tm.within_14):'-'}.</p></div>
+    <div class="card ans"><div class="q">무엇을?</div><div class="a">${N(m.reward)}원 두 번째 구매 적립금</div><p>사라지는 / 쌓이는 / 없음(대조군) 6주 비교. 본전선 ${exp?'+'+exp.breakeven_pp.toFixed(1)+'%p':'-'}.</p></div></div>
+    <a class="link" href="dashboard_2.html">고객관리 담당자용 대시보드 열기</a></div></div>
+
+  <div class="sec" id="s5"><div class="band"><span class="no">5</span><span class="h">파이프라인 구조와 상태</span><span class="s">명령 하나로 이어지는 여섯 단계</span></div><div class="body">
+    <div class="flow"><div><b>1 입력</b>input/data · 원본, 고치지 않음</div><div><b>2 정의</b>definitions.py · 공식 정의 한 곳</div><div><b>3 설정</b>config.py · 가정값 한 곳</div><div><b>4 계산</b>metrics.py → metrics.json</div><div><b>5 점검</b>checks.py → checks.json</div><div><b>6 화면</b>report.py → 대시보드 3개</div></div>
+    <div class="grid2"><table><tbody>
+      <tr><td class="k">데이터 기간</td><td>${m.data_start} ~ ${m.data_end}</td></tr>
+      <tr><td class="k">비교할 달 (자동)</td><td>30일 관찰이 끝난 마지막 두 코호트: ${B} → ${T} · 비교 묶음 ${Object.keys(DATA.blocks).length}개</td></tr>
+      <tr><td class="k">캠페인 (자동 감지)</td><td>${(m.campaign_codes||[]).join(', ')||'없음'} · 처음 나온 달 ${m.campaign_start?M(m.campaign_start):'-'} · 할인율 ${Math.round(b.discount_rate*100)}%</td></tr>
+      <tr><td class="k">가정값 (config.py)</td><td>이익률 ${m.margin*100}% · 적립금 ${N(m.reward)}원 · 재구매 관찰 ${m.window_days}일</td></tr>
+      <tr><td class="k">해석</td><td>${cm?`${cm.author} 작성 · ${B} → ${T}`:'갱신 필요'}</td></tr>
+      <tr><td class="k">코드 분량</td><td>파일 ${CODE.length}개 · ${N(total)}줄 (7절에서 읽기)</td></tr></tbody></table>
+      <table><thead><tr><th>상태</th><th>자동 점검 (${B} → ${T})</th></tr></thead><tbody>${CHECKS.items.map(c=>`<tr><td><span class="tag st-${c.status}">${ST[c.status]}</span></td><td><b>${c.name}</b><br>${c.detail}</td></tr>`).join('')}</tbody></table></div></div></div>
+
+  <div class="sec" id="s6"><div class="band"><span class="no">6</span><span class="h">재실행 시험</span><span class="s">11월 데이터로 고치기 전과 후</span></div><div class="body md" id="nextmd"></div></div>
+
+  <div class="sec" id="s7"><div class="band"><span class="no">7</span><span class="h">코드 읽기</span><span class="s">색이 입혀진 줄이 핵심 코드 · 오른쪽 해설을 누르면 그 줄로 이동</span></div><div class="body">
+    <div class="legend">${Object.values(KIND).map(k=>`<span style="--hlbg:${k[1]};--hlfg:${k[2]}">${k[0]}</span>`).join('')}<span style="border-left-color:#7C3AED;background:#fff">글자색: <b style="color:#7C3AED">키워드</b> · <b style="color:#1D4ED8">함수 이름</b> · <b style="color:#15803D">문자열</b> · <b style="color:#B45309">숫자</b> · <i style="color:#7A869A">설명(주석)</i></span></div>
+    <div class="tabs">${CODE.map((f,i)=>`<button onclick="codeView(${i})">${f.file.replace('analysis/','')} · ${f.title}</button>`).join('')}</div>
+    <div id="codebox"></div></div></div>
+
+  <div class="sec" id="s8"><div class="band"><span class="no">8</span><span class="h">코드 문해력</span><span class="s">이 파이프라인을 읽으려면 알아야 할 개념</span></div><div class="body"><table><thead><tr><th>개념</th><th>뜻</th><th>이 코드에서</th><th>왜 중요한가</th></tr></thead><tbody>
+    ${LIT.map(x=>`<tr><td class="k">${x.term}</td><td>${x.meaning}</td><td><code>${esc(x.here)}</code></td><td>${x.why}</td></tr>`).join('')}</tbody></table>
+    <div class="card" style="margin-top:12px"><h3>코드를 읽는 순서 (추천)</h3><p>① run_pipeline.py에서 전체 순서를 본다 → ② config.py에서 사람이 정한 가정을 본다 → ③ definitions.py에서 공식 정의가 코드로 어떻게 옮겨졌는지 본다 → ④ metrics.py의 block()에서 '달을 입력으로 받는' 구조를 본다 → ⑤ checks.py에서 무엇을 믿고 무엇을 의심하는지 본다 → ⑥ report.py에서 숫자와 화면이 어떻게 나뉘는지 본다.</p></div></div></div>`;
+  document.getElementById('nextmd').innerHTML=window.marked?marked.parse(NEXT.replace(/~/g,'\\~')):`<pre>${esc(NEXT)}</pre>`;
+  codeView(0);
+}
+render();
+</script>
+</body>
+</html>

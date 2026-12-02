@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+:root{__THEME__}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.75}
+.wrap{max-width:980px;margin:0 auto;padding:18px 18px 40px}
+.top{background:linear-gradient(115deg,var(--d),var(--m));color:#fff;border-radius:14px;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top .k{font-size:13px;font-weight:800;letter-spacing:.02em;opacity:.9}
+.top .t{font-size:19px;font-weight:800}
+.top .r{font-size:13px;text-align:right;opacity:.92}
+.paper{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:14px;padding:30px 40px 36px}
+.paper h1{font-size:25px;font-weight:800;color:var(--d);line-height:1.4;margin-bottom:16px;padding-bottom:12px;border-bottom:3px solid var(--a)}
+.paper h2{font-size:19px;font-weight:800;color:#fff;background:linear-gradient(100deg,var(--d),var(--m));border-radius:9px;padding:7px 14px;margin:26px 0 12px}
+.paper h3{font-size:16.5px;font-weight:800;color:var(--d);margin:20px 0 8px;padding-left:10px;border-left:4px solid var(--a)}
+.paper p{margin:8px 0;color:var(--ink)}
+.paper strong{font-weight:800;color:var(--ink)}
+.paper ul,.paper ol{margin:8px 0 8px 22px}.paper li{margin:4px 0}
+.paper table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.paper th{background:var(--l);color:var(--d);text-align:left;padding:8px 10px;font-weight:800;border-bottom:2px solid var(--a)}
+.paper td:first-child{font-weight:700;min-width:96px}
+.paper td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.paper blockquote{background:var(--l);border-left:5px solid var(--a);border-radius:0 10px 10px 0;padding:10px 16px;margin:12px 0;font-weight:700}
+.paper code{font-family:'D2Coding','Consolas',monospace;font-size:13.5px;background:var(--l);border-radius:5px;padding:1px 6px}
+.paper pre{background:#FBFBFD;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto}
+.paper pre code{background:none;padding:0}
+.paper hr{border:none;border-top:1px solid var(--line);margin:22px 0}
+.foot{margin-top:12px;font-size:12.5px;color:var(--ink2);text-align:center}
+@media print{body{background:#fff}.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}.paper{border:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><div class="k">__KICKER__</div><div class="t">__HEAD__</div></div><div class="r">AI 데이터 인텔리전스 · 작성자 박근아<br>__RIGHT__</div></div>
+  <div class="paper" id="doc"></div>
+  <div class="foot">이 화면은 <b>__SRC__</b> 원문에서 자동으로 만들어진다. 고칠 때는 원문을 고치고 python run_pipeline.py 를 다시 돌린다.</div>
+</div>
+<script>
+const MD=__MD__;
+document.getElementById('doc').innerHTML=window.marked?marked.parse(MD.replace(/~/g,'\\~')):'<pre>'+MD.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</pre>';
+// 머리글이 빈 표(메모 머리 표)는 빈 줄을 숨긴다
+document.querySelectorAll('#doc thead').forEach(h=>{if(!h.textContent.trim())h.style.display='none'});
+</script>
+</body>
+</html>

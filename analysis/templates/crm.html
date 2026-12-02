@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>쿠폰 고객 재방문 운영 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+<style>
+:root{--g900:#13301F;--g800:#1C4430;--g700:#25583D;--g600:#35704F;--g300:#9CC1A6;--g200:#C9DFCD;--g100:#E3EFE5;--g50:#F2F8F3;
+--m:#D9A21B;--m-d:#8A6408;--m-l:#FBF1D6;--ink:#172019;--ink2:#2D3A30;--line:#DCE6DE;--bg:#F7F7F2;--warn:#B7791F;--warn-l:#FDF3DF;--r:#B23A48}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.5}
+b{font-weight:700}
+.wrap{max-width:1440px;margin:0 auto;padding:14px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:2px 4px 0}
+.head h1{font-size:20px;font-weight:800;color:var(--g800)}
+.head h1 span{font-size:13px;font-weight:800;color:var(--m-d);background:var(--m-l);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:3px}
+.head .meta{font-size:12.5px;color:var(--ink2);text-align:right}.head .meta b{color:var(--g800)}
+.pick{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--g800)}
+.pick select{font:inherit;font-weight:800;color:var(--g800);border:2px solid var(--g600);border-radius:8px;padding:4px 10px;background:#fff}
+.banner{background:var(--warn-l);border:2px solid var(--warn);color:#6B4A0F;border-radius:10px;padding:9px 14px;font-weight:700}
+.hero{background:var(--g800);color:#fff;border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:1.05fr 2fr;gap:18px}
+.hero .lead{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.hero .q{font-size:12.5px;color:var(--g200)}.hero .q b{display:inline-block;background:var(--g600);color:#fff;border-radius:999px;padding:1px 9px;font-size:11.5px;margin-bottom:4px}
+.hero .big{font-size:20px;font-weight:800;line-height:1.4}.hero .big em{font-style:normal;color:#FFD66B}
+.todo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.todo .c{background:#fff;border-radius:10px;padding:11px 13px;color:var(--ink2);font-size:13px}
+.todo .q{font-size:12.5px;font-weight:800;color:var(--g600);margin-bottom:4px}.todo .a{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:4px;line-height:1.35}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.kpi{background:#fff;border-radius:12px;border:1px solid var(--line);padding:10px 14px}
+.kpi .l{font-size:12.5px;font-weight:700;color:var(--ink2)}.kpi .v{font-size:25px;font-weight:800;color:var(--g800);line-height:1.25}.kpi .d{font-size:12px;color:var(--ink2)}
+.kpi.hot{border:2px solid var(--m);background:var(--m-l)}.kpi.hot .v{color:var(--m-d)}
+.sect{font-size:13px;font-weight:800;color:var(--g700);padding:0 4px;margin-bottom:-4px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.row2{display:grid;grid-template-columns:1.1fr 1fr;gap:10px}
+.panel{background:#fff;border-radius:12px;border:1px solid var(--line);padding:11px 14px;display:flex;flex-direction:column;min-width:0}
+.panel.key{border:2px solid var(--m);box-shadow:0 0 0 4px var(--m-l)}
+.fno{font-size:11.5px;font-weight:800;color:var(--g600)}.keytag{font-size:11px;font-weight:800;color:var(--ink);background:var(--m);border-radius:999px;padding:1px 8px;margin-left:6px}
+.ttl{font-weight:800;font-size:14px;line-height:1.4;margin:2px 0 6px}.chart{position:relative;height:175px}.note{font-size:12px;color:var(--ink2);margin-top:5px}
+.insight{background:var(--g100);color:var(--g900);border-radius:10px;padding:8px 14px;font-size:13.5px;font-weight:600;border-left:5px solid var(--g600)}.insight b{margin-right:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--g50);color:var(--g800);font-weight:800;text-align:left;padding:5px 8px;font-size:12px;border-bottom:1px solid var(--g200)}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}td.nm{font-weight:800;color:var(--g800);white-space:nowrap}td.num{font-weight:800;color:var(--g800);white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.t-lead{background:var(--g100);color:var(--g800)}.t-core{background:var(--g200);color:var(--g900)}.t-guard{background:var(--m-l);color:var(--m-d)}
+.anym{background:#fff;border:1px dashed #9AA5A3;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;color:#2C3A39}
+.pipe{background:#fff;border:2px solid var(--g600);border-radius:14px;padding:12px 16px}
+.pipe h2{font-size:15px;font-weight:800;color:var(--g800);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.st-pass{background:var(--g600);color:#fff}.st-warn{background:var(--warn);color:#fff}.st-fail{background:var(--r);color:#fff}
+.pgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-top:8px}.pgrid td.k{font-weight:800;color:var(--g800);white-space:nowrap;width:150px}
+code{background:var(--g50);border:1px solid var(--g200);border-radius:5px;padding:0 5px;font-size:12px}
+@media (max-width:1100px){.hero,.todo,.row3,.row2,.pgrid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const DATA = __DATA__;
+const CHECKS = __CHECKS__;
+</script>
+<script>
+const G={g:'#35704F',gL:'#9CC1A6',gD:'#1C4430',m:'#D9A21B'};
+const INK='#172019',INK2='#2D3A30',GRID='#E6EDE7';
+Chart.register(ChartDataLabels);
+Object.assign(Chart.defaults,{maintainAspectRatio:false,color:INK2});
+Chart.defaults.font.family="'Pretendard','Malgun Gothic',sans-serif";Chart.defaults.font.size=12;
+Chart.defaults.plugins.legend.display=false;Chart.defaults.plugins.tooltip.backgroundColor=G.gD;
+Chart.defaults.plugins.datalabels.color=INK;Chart.defaults.plugins.datalabels.font={weight:'800',size:12};
+const P=v=>v==null?'-':v.toFixed(1)+'%', N=v=>v==null?'-':Math.round(v).toLocaleString(), W=v=>v==null?'-':Math.round(v).toLocaleString()+'원';
+const M=s=>Number(s.slice(5))+'월';
+const D8=s=>{const [y,m,d]=s.split('-');return `${y}년 ${Number(m)}월 ${Number(d)}일`;};
+
+const yPct=max=>({min:0,max,grid:{color:GRID},border:{display:false},ticks:{callback:v=>v+'%',font:{size:11}}});
+const xP={grid:{display:false},border:{color:GRID},ticks:{font:{size:11.5,weight:'700'},color:INK}};
+const bar={borderRadius:5,borderSkipped:'start',maxBarThickness:40}, pad={layout:{padding:{top:16}}};
+const ST={pass:'통과',warn:'확인 필요',fail:'실패'};
+let charts=[];
+
+function render(target){
+  charts.forEach(c=>c.destroy()); charts=[];
+  const b=DATA.blocks[target], m=DATA.meta, cm=b.commentary, T=M(target);
+  const beh=b.behavior, tc=beh.target_coupon, eco=b.economics, tm=b.timing, crm=b.crm;
+  const months=Object.keys(DATA.blocks);
+  const exp=eco&&eco.experiment;
+  const head=cm?cm.crm_headline:(tc?`${T} 쿠폰 고객 중 첫 구매 후 7일 안에 다시 오지 않은 ${N(crm.not_revisited_7d)}명이 연락 대상 후보입니다. (해석 갱신 필요)`:`${T}에는 쿠폰 고객이 없습니다. (해석 갱신 필요)`);
+  document.getElementById('app').innerHTML=`
+  <div class="head"><h1>쿠폰 고객 재방문 운영 대시보드<span>고객관리 담당자용</span></h1>
+    <div class="pick">기준 달 <select id="sel">${months.map(x=>`<option value="${x}" ${x===target?'selected':''}>${M(x)} 신규 고객</option>`).join('')}</select></div>
+    <div class="meta">작성자 <b>AI 데이터 인텔리전스 박근아</b> · 데이터 ${m.data_start} ~ ${m.data_end} (모두마켓) · 작성일 ${cm?D8(cm.written):D8(m.generated_date)}</div></div>
+  ${cm?'':`<div class="banner">해석 갱신 필요: ${T} 신규 고객에 대한 분석가 해석이 아직 없습니다. 숫자와 차트는 최신 데이터로 자동 갱신된 것입니다.</div>`}
+  <div class="hero"><div class="lead"><div class="q"><b>담당자의 질문</b><br>쿠폰으로 들어온 고객이 다시 오지 않는다. 지금 누구에게, 언제, 무엇을 보내야 하나?</div><div class="big">${head}</div></div>
+    <div class="todo">
+      <div class="c"><div class="q">누구에게?</div><div class="a">7일 안에 재방문하지 않은 쿠폰 고객</div>${tc?`${T} 기준 ${N(crm.not_revisited_7d)}명(쿠폰 고객의 ${P(crm.not_revisited_7d/crm.coupon_n*100)}). 이들의 30일 재구매율은 ${P(tc.rv7_no.rate)}입니다.`:'쿠폰 고객 없음'}</div>
+      <div class="c"><div class="q">언제?</div><div class="a">첫 구매 후 3~7일</div>${tm?`두 번째 구매는 7일 안에 ${P(tm.dist['1~7일'])}, 14일 안에 ${P(tm.within_14)}가 일어납니다.`:'-'}</div>
+      <div class="c"><div class="q">무엇을?</div><div class="a">${N(m.reward)}원 두 번째 구매 적립금</div>사라지는(14일) / 쌓이는(기한 없음) / 없음(대조군)으로 나눠 6주 동안 비교합니다.</div></div></div>
+  <div class="kpis">
+    <div class="kpi"><div class="l">${T} 쿠폰 고객</div><div class="v">${tc?N(crm.coupon_n)+'명':'-'}</div><div class="d">${T} 신규 고객의 ${P(b.coupon_share.target)}</div></div>
+    <div class="kpi hot"><div class="l">7일 안에 재방문하지 않은 쿠폰 고객</div><div class="v">${tc?N(crm.not_revisited_7d)+'명':'-'}</div><div class="d">1순위 연락 대상 · 30일 재구매 ${tc?P(tc.rv7_no.rate):'-'}</div></div>
+    <div class="kpi"><div class="l">쿠폰 고객 30일 재구매율</div><div class="v">${P(b.coupon.target.coupon.rate)}</div><div class="d">쿠폰 없는 고객 ${P(b.coupon.target.none.rate)}</div></div>
+    <div class="kpi"><div class="l">쿠폰 고객 30일 재방문율</div><div class="v">${tc?P(tc.revisit30):'-'}</div><div class="d">쿠폰 없는 고객 ${beh.target_none?P(beh.target_none.revisit30):'-'}</div></div>
+    <div class="kpi"><div class="l">적립금 실험 본전선</div><div class="v">${exp?'+'+exp.breakeven_pp.toFixed(1)+'%p':'-'}</div><div class="d">${N(m.reward)}원 · 재구매율 ${exp?P(exp.breakeven_rate):'-'} 이상이면 이익</div></div></div>
+
+  <div class="sect">언제 연락할까</div>
+  <div class="row3">
+    <div class="panel key"><span class="fno">그림 1 · 두 번째 구매까지 걸린 날<span class="keytag">연락 시점의 근거</span></span><div class="ttl">두 번째 구매의 ${tm?P(tm.within_14):'-'}가 첫 구매 후 14일 안에 일어난다</div><div class="chart"><canvas id="d1"></canvas></div><div class="note">평소(${b.baseline_months.map(M).join('·')}) 고객 중 두 번째 구매를 한 고객 기준. 30일 안에 ${tm?P(tm.within_30):'-'}.</div></div>
+    <div class="panel"><span class="fno">그림 2 · 첫 구매 카테고리별 두 번째 구매 시점</span><div class="ttl">카테고리마다 다시 사는 시점이 다르다 (중앙값)</div><div class="chart"><canvas id="d2"></canvas></div><div class="note">카테고리별 발송일을 조정할 근거.</div></div>
+    <div class="panel"><span class="fno">그림 3 · 7일 재방문 여부별 30일 재구매율</span><div class="ttl">${tc?`7일 안에 다시 온 쿠폰 고객 ${P(tc.rv7_yes.rate)}, 오지 않은 고객 ${P(tc.rv7_no.rate)}`:'쿠폰 고객 없음'}</div><div class="chart"><canvas id="d3"></canvas></div><div class="note">상관 관계입니다. 재방문을 늘리면 재구매가 오르는지는 실험으로 확인합니다.</div></div></div>
+  <div class="insight"><b>시사점</b>연락은 두 번째 구매가 몰리는 14일 안, 특히 첫 구매 후 3~7일에 보내고, 7일 재방문으로 효과를 매주 빨리 읽습니다.</div>
+
+  <div class="sect">누구를 먼저 챙길까</div>
+  <div class="row3">
+    <div class="panel"><span class="fno">그림 4 · 고객 묶음별 30일 재방문율과 재구매율</span><div class="ttl">쿠폰 고객과 캠페인 전 소셜 고객은 재방문도 재구매도 낮다</div><div class="chart"><canvas id="d4"></canvas></div><div class="note">재방문 = 첫 구매 후 30일 안 웹 방문, 재구매 = 30일 안 유효 주문.</div></div>
+    <div class="panel"><span class="fno">그림 5 · ${T} 쿠폰 고객의 첫 구매 카테고리</span><div class="ttl">메시지와 추천 상품을 맞출 첫 구매 카테고리 구성</div><div class="chart"><canvas id="d5"></canvas></div><div class="note">첫 주문에서 금액이 가장 큰 카테고리 기준.</div></div>
+    <div class="panel"><span class="fno">그림 6 · 적립금 ${N(m.reward)}원의 재구매 증가폭별 순이익</span><div class="ttl">${exp?`재구매율이 ${exp.rows[exp.rows.length-1].lift_pp}%p 오르면 약 ${Math.round(exp.rows[exp.rows.length-1].net/10000)}만 원이 남는다`:'-'}</div><div class="chart"><canvas id="d6"></canvas></div><div class="note">두 번째 주문 평균 ${exp?W(exp.second_avg):'-'}, 이익률 ${m.margin*100}% 가정. 쿠폰 없이도 살 사람에게 주는 비용 포함.</div></div></div>
+
+  <div class="sect">무엇을 운영하고 무엇을 매주 볼까</div>
+  <div class="row2">
+    <div class="panel"><span class="fno">운영 계획</span><div class="ttl">두 번째 구매 적립금 실험, 6주</div><table><tbody>
+      <tr><td class="nm">대상</td><td>캠페인 쿠폰으로 첫 구매한 고객 전원, 무작위 세 그룹</td></tr>
+      <tr><td class="nm">그룹</td><td>① ${N(m.reward)}원, 14일 뒤 소멸 ② ${N(m.reward)}원, 기한 없이 누적 ③ 적립금 없음(대조군)</td></tr>
+      <tr><td class="nm">발송 시점</td><td>첫 구매 후 3일 (두 번째 구매의 ${tm?P(tm.dist['1~7일']):'-'}가 7일 안에 일어나기 전)</td></tr>
+      <tr><td class="nm">메시지</td><td>첫 구매 카테고리에 맞춘 추천 상품과 함께</td></tr>
+      <tr><td class="nm">표본</td><td>${b.sample_size?`재구매 +5%p를 확인하려면 그룹당 약 ${N(b.sample_size.find(s=>s.lift_pp===5).per_group)}명`:'-'}</td></tr>
+      <tr><td class="nm">중단</td><td>알림 끄기·탈퇴가 대조군보다 늘거나, 4주차 7일 재방문 차이가 없으면 중단</td></tr></tbody></table></div>
+    <div class="panel"><span class="fno">매주 볼 지표</span><div class="ttl">그룹별로 나눠, 선행 지표부터 읽는다</div><table><thead><tr><th>지표</th><th>종류</th><th>지금</th><th>목표</th></tr></thead><tbody>
+      <tr><td class="nm">7일 재방문율</td><td><span class="tag t-lead">선행</span></td><td class="num">${tc?P(tc.rv7_rate):'-'}</td><td>실험군 &gt; 대조군</td></tr>
+      <tr><td class="nm">적립금 사용률</td><td><span class="tag t-lead">선행</span></td><td class="num">측정 전</td><td>소멸형 vs 누적형</td></tr>
+      <tr><td class="nm">30일 재구매율</td><td><span class="tag t-core">핵심</span></td><td class="num">${P(b.coupon.target.coupon.rate)}</td><td>${exp?P(exp.breakeven_rate)+' 이상 (본전선)':'-'}</td></tr>
+      <tr><td class="nm">알림 끄기 · 탈퇴</td><td><span class="tag t-guard">가드레일</span></td><td class="num">측정 전</td><td>대조군보다 늘지 않을 것</td></tr></tbody></table></div></div>
+
+  <div class="anym">어느 달이든: 새 달 데이터가 들어오면 이 화면은 그 달 기준으로 다시 만들어집니다. 위의 선택 상자에서 지난 달끼리도 비교할 수 있습니다.</div>`;
+  document.getElementById('sel').onchange=e=>render(e.target.value);
+
+  if(tm){const ks=Object.keys(tm.dist);
+    charts.push(new Chart(d1,{type:'bar',data:{labels:ks,datasets:[{data:ks.map(k=>tm.dist[k]),backgroundColor:ks.map((k,i)=>i<2?G.m:i<3?G.g:G.gL),...bar}]},options:{...pad,plugins:{datalabels:{anchor:'end',align:'top',formatter:P}},scales:{y:yPct(35),x:xP}}}));
+    const cs=Object.keys(tm.median_by_cat);
+    charts.push(new Chart(d2,{type:'bar',data:{labels:cs,datasets:[{data:cs.map(k=>tm.median_by_cat[k]),backgroundColor:cs.map((k,i)=>i===0?G.m:G.g),...bar}]},options:{indexAxis:'y',layout:{padding:{right:40}},plugins:{datalabels:{anchor:'end',align:'right',formatter:v=>v.toFixed(1)+'일'}},scales:{x:{min:0,max:25,grid:{color:GRID},border:{display:false},ticks:{callback:v=>v+'일'}},y:{grid:{display:false},ticks:{font:{size:11.5,weight:'700'},color:INK}}}}}));}
+  if(tc){charts.push(new Chart(d3,{type:'bar',data:{labels:[`7일 안 재방문 함 (${N(tc.rv7_yes.n)}명)`,`재방문 안 함 (${N(tc.rv7_no.n)}명)`],datasets:[{data:[tc.rv7_yes.rate,tc.rv7_no.rate],backgroundColor:[G.g,G.m],...bar,maxBarThickness:70}]},options:{...pad,plugins:{datalabels:{anchor:'end',align:'top',formatter:P,font:{size:15,weight:'800'}}},scales:{y:yPct(Math.max(60,Math.ceil(tc.rv7_yes.rate/10)*10+10)),x:xP}}}));}
+  const grp=[['baseline_other','평소 다른 경로'],['target_none',`${T} 쿠폰 없음`],['baseline_social','평소 소셜'],['target_coupon',`${T} 쿠폰 고객`]].filter(x=>beh[x[0]]);
+  charts.push(new Chart(d4,{type:'bar',data:{labels:grp.map(x=>x[1]),datasets:[{label:'30일 재방문',data:grp.map(x=>beh[x[0]].revisit30),backgroundColor:G.gL,...bar},{label:'30일 재구매',data:grp.map(x=>beh[x[0]].rep30),backgroundColor:grp.map(x=>x[0].includes('social')||x[0]==='target_coupon'?G.m:G.g),...bar}]},
+    options:{...pad,plugins:{legend:{display:true,position:'bottom',labels:{usePointStyle:true,boxWidth:8,font:{size:11.5,weight:'700'},color:INK,generateLabels:()=>[{text:'30일 재방문',fillStyle:G.gL,strokeStyle:G.gL,pointStyle:'circle'},{text:'30일 재구매',fillStyle:G.g,strokeStyle:G.g,pointStyle:'circle'}]}},datalabels:{anchor:'end',align:'top',formatter:P,font:{size:11,weight:'800'}}},scales:{y:yPct(50),x:xP}}}));
+  if(crm){const cats=Object.keys(crm.first_cat_mix);const cols=[G.gD,G.g,'#5B8C6C',G.gL,'#C9DFCD'];
+    charts.push(new Chart(d5,{type:'doughnut',data:{labels:cats,datasets:[{data:cats.map(k=>crm.first_cat_mix[k]),backgroundColor:cols,borderColor:'#fff',borderWidth:3}]},options:{cutout:'40%',plugins:{legend:{display:true,position:'right',labels:{usePointStyle:true,boxWidth:9,font:{size:12,weight:'700'},color:INK}},datalabels:{color:c=>c.dataIndex>=3?INK:'#fff',font:{weight:'800',size:13},formatter:v=>P(v)}}}}));}
+  if(exp){charts.push(new Chart(d6,{type:'bar',data:{labels:exp.rows.map((r,i)=>i===0?`+${r.lift_pp}%p (본전)`:`+${r.lift_pp}%p`),datasets:[{data:exp.rows.map(r=>r.net),backgroundColor:exp.rows.map((r,i)=>i===exp.rows.length-1?G.m:i===0?G.gL:G.g),...bar}]},
+    options:{...pad,plugins:{datalabels:{anchor:'end',align:'top',color:G.gD,formatter:v=>v<20000?'약 0원':'약 '+Math.round(v/10000)+'만 원'},tooltip:{callbacks:{label:c=>`순이익 ${W(c.parsed.y)} · 적립금 비용 ${W(exp.rows[c.dataIndex].cost)}`}}},scales:{y:{min:0,grid:{color:GRID},border:{display:false},ticks:{callback:v=>(v/10000)+'만'}},x:xP}}}));}
+}
+render(DATA.meta.latest);
+</script>
+</body>
+</html>
