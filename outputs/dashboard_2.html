@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>쿠폰 고객 재방문 운영 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+<style>
+:root{
+  /* 숲 초록 한 계열 + 강조 머스터드 하나 */
+  --g900:#13301F; --g800:#1C4430; --g700:#25583D; --g600:#35704F; --g400:#6E9F7F; --g300:#9CC1A6; --g200:#C9DFCD; --g100:#E3EFE5; --g50:#F2F8F3;
+  --m:#D9A21B; --m-d:#8A6408; --m-l:#FBF1D6;
+  --ink:#172019; --ink2:#2D3A30; --line:#DCE6DE; --bg:#F7F7F2;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+b{font-weight:700}
+.wrap{max-width:1440px;margin:0 auto;padding:14px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:2px 4px 0}
+.head h1{font-size:20px;font-weight:800;color:var(--g800);letter-spacing:-.3px}
+.head h1 span{font-size:13px;font-weight:800;color:var(--m-d);background:var(--m-l);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:3px}
+.head .meta{font-size:12.5px;color:var(--ink2);text-align:right}
+.head .meta b{color:var(--g800)}
+
+.hero{background:var(--g800);color:#fff;border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:1.05fr 2fr;gap:18px}
+.hero .lead{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.hero .q{font-size:12.5px;color:var(--g200)}
+.hero .q b{display:inline-block;background:var(--g600);color:#fff;border-radius:999px;padding:1px 9px;font-size:11.5px;margin-bottom:4px}
+.hero .big{font-size:21px;font-weight:800;line-height:1.4;letter-spacing:-.3px}
+.hero .big em{font-style:normal;color:#FFD66B}
+.todo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.todo .c{background:#fff;border-radius:10px;padding:11px 13px;color:var(--ink2);font-size:13px}
+.todo .c .q{font-size:12.5px;font-weight:800;color:var(--g600);margin-bottom:4px}
+.todo .c .a{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:4px;line-height:1.35}
+
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.kpi{background:#fff;border-radius:12px;border:1px solid var(--line);padding:10px 14px}
+.kpi .l{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.kpi .v{font-size:26px;font-weight:800;color:var(--g800);letter-spacing:-.5px;line-height:1.25}
+.kpi .v.hot{color:var(--m-d)}
+.kpi .d{font-size:12px;color:var(--ink2)}
+.kpi.hot{border:2px solid var(--m);background:var(--m-l)}
+
+.sect{font-size:13px;font-weight:800;color:var(--g700);padding:0 4px;margin-bottom:-4px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.panel{background:#fff;border-radius:12px;border:1px solid var(--line);padding:11px 14px;display:flex;flex-direction:column;min-width:0}
+.panel.key{border:2px solid var(--m);box-shadow:0 0 0 4px var(--m-l)}
+.fno{font-size:11.5px;font-weight:800;color:var(--g600)}
+.keytag{display:inline-block;font-size:11px;font-weight:800;color:var(--ink);background:var(--m);border-radius:999px;padding:1px 8px;margin-left:6px}
+.ttl{font-weight:800;font-size:14px;line-height:1.4;color:var(--ink);margin:2px 0 6px}
+.chart{position:relative;height:175px}
+.note{font-size:12px;color:var(--ink2);margin-top:5px;line-height:1.45}
+.insight{background:var(--g100);color:var(--g900);border-radius:10px;padding:8px 14px;font-size:13.5px;font-weight:600;border-left:5px solid var(--g600)}
+.insight b{color:var(--g800);margin-right:8px}
+
+.row2{display:grid;grid-template-columns:1.1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--g50);color:var(--g800);font-weight:800;text-align:left;padding:5px 8px;font-size:12px;border-bottom:1px solid var(--g200)}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+td.nm{font-weight:800;color:var(--g800);white-space:nowrap}
+td.num{font-weight:800;color:var(--g800);white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.t-lead{background:var(--g100);color:var(--g800)}.t-core{background:var(--g200);color:var(--g900)}.t-guard{background:var(--m-l);color:var(--m-d)}
+.foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.fb{background:#fff;border-radius:12px;border:1px solid var(--line);padding:8px 12px;font-size:12px;color:var(--ink2);line-height:1.5}
+.fb .k{font-weight:800;color:var(--g800);font-size:12.5px;margin-bottom:2px}
+@media (max-width:1100px){.hero,.todo,.row3,.row2,.foot{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.head{flex-direction:column;align-items:flex-start}.head .meta{text-align:left}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <h1>쿠폰 고객 재방문 운영 대시보드<span>고객관리 담당자용</span></h1>
+    <div class="meta">작성자 <b>AI 데이터 인텔리전스 박근아</b> · 작성일 2026년 12월 2일 · 데이터 2026-06-01 ~ 10-31 (모두마켓)</div>
+  </div>
+
+  <div class="hero">
+    <div class="lead">
+      <div class="q"><b>담당자의 질문</b><br>FALL_FIRST로 들어온 쿠폰 고객이 다시 오지 않는다. 지금 누구에게, 언제, 무엇을 보내야 하나?</div>
+      <div class="big">첫 구매 후 7일 안에 다시 오지 않은 쿠폰 고객이 <em>1순위 대상</em>입니다. 두 번째 구매의 절반 가까이가 14일 안에 일어나므로 <em>첫 구매 후 3~7일</em>에 연락합니다.</div>
+    </div>
+    <div class="todo">
+      <div class="c"><div class="q">누구에게?</div><div class="a">7일 안에 재방문하지 않은 쿠폰 고객</div>9월 기준 971명(쿠폰 고객의 91.8%). 이들의 30일 재구매율은 4.9%입니다.</div>
+      <div class="c"><div class="q">언제?</div><div class="a">첫 구매 후 3~7일</div>두 번째 구매는 7일 안에 25.6%, 14일 안에 46.3%가 일어납니다. 중앙값은 카테고리별 11~18일입니다.</div>
+      <div class="c"><div class="q">무엇을?</div><div class="a">3,000원 두 번째 구매 적립금</div>사라지는(14일) / 쌓이는(기한 없음) / 없음(대조군)으로 나눠 6주 동안 비교합니다.</div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="l">9월 쿠폰 고객</div><div class="v">1,058명</div><div class="d">9월 신규 고객의 57.7%</div></div>
+    <div class="kpi hot"><div class="l">7일 안에 재방문하지 않은 쿠폰 고객</div><div class="v hot">971명</div><div class="d">1순위 연락 대상 · 30일 재구매 4.9%</div></div>
+    <div class="kpi"><div class="l">쿠폰 고객 30일 재구매율</div><div class="v">8.6%</div><div class="d">쿠폰 없는 고객 27.8%의 3분의 1</div></div>
+    <div class="kpi"><div class="l">쿠폰 고객 30일 재방문율</div><div class="v">25.6%</div><div class="d">쿠폰 없는 고객 40.8%</div></div>
+    <div class="kpi"><div class="l">적립금 실험 본전선</div><div class="v">+1.6%p</div><div class="d">3,000원 · 재구매율 10.2% 이상이면 이익</div></div>
+  </div>
+
+  <div class="sect">언제 연락할까</div>
+  <div class="row3">
+    <div class="panel key"><span class="fno">그림 1 · 두 번째 구매까지 걸린 날<span class="keytag">연락 시점의 근거</span></span><div class="ttl">두 번째 구매의 46%가 첫 구매 후 14일 안에 일어난다</div>
+      <div class="chart"><canvas id="d1"></canvas></div><div class="note">6~8월 고객 중 두 번째 구매를 한 고객 기준. 30일 안에 70%, 30일 이후에도 30%가 다시 삽니다.</div></div>
+    <div class="panel"><span class="fno">그림 2 · 첫 구매 카테고리별 두 번째 구매 시점</span><div class="ttl">바디는 11일, 메이크업은 18일로 카테고리마다 일주일 가까이 차이 난다</div>
+      <div class="chart"><canvas id="d2"></canvas></div><div class="note">두 번째 구매까지 걸린 날의 중앙값(6~8월 고객). 카테고리별 발송일을 조정할 근거.</div></div>
+    <div class="panel"><span class="fno">그림 3 · 7일 재방문 여부별 30일 재구매율</span><div class="ttl">7일 안에 다시 온 쿠폰 고객은 49.4%, 오지 않은 고객은 4.9%가 재구매했다</div>
+      <div class="chart"><canvas id="d3"></canvas></div><div class="note">함께 나타나는 관계(상관)입니다. 재방문을 늘리면 재구매가 오르는지는 실험으로 확인합니다.</div></div>
+  </div>
+  <div class="insight"><b>시사점</b>연락은 두 번째 구매가 몰리는 14일 안, 특히 첫 구매 후 3~7일에 보내고, 7일 재방문으로 효과를 매주 빨리 읽습니다.</div>
+
+  <div class="sect">누구를 먼저 챙길까</div>
+  <div class="row3">
+    <div class="panel"><span class="fno">그림 4 · 고객 묶음별 30일 재방문율과 재구매율</span><div class="ttl">쿠폰 고객과 캠페인 전 소셜 고객은 재방문도 재구매도 다른 고객의 절반 이하다</div>
+      <div class="chart"><canvas id="d4"></canvas></div><div class="note">재방문 = 첫 구매 후 30일 안 웹 방문, 재구매 = 30일 안 유효 주문.</div></div>
+    <div class="panel"><span class="fno">그림 5 · 9월 쿠폰 고객의 첫 구매 카테고리</span><div class="ttl">쿠폰 고객의 첫 구매는 스킨케어(30.2%)와 메이크업(21.3%)이 절반이다</div>
+      <div class="chart"><canvas id="d5"></canvas></div><div class="note">첫 주문에서 금액이 가장 큰 카테고리 기준. 메시지와 추천 상품을 카테고리별로 맞출 근거.</div></div>
+    <div class="panel"><span class="fno">그림 6 · 적립금 3,000원의 재구매 증가폭별 순이익</span><div class="ttl">재구매율이 3%p 오르면 약 25만 원, 5%p 오르면 약 61만 원이 남는다</div>
+      <div class="chart"><canvas id="d6"></canvas></div><div class="note">쿠폰 고객 1,058명, 두 번째 주문 평균 65,442원, 이익률 30% 가정. 쿠폰 없이도 살 사람에게 주는 비용 포함.</div></div>
+  </div>
+  <div class="insight"><b>시사점</b>쿠폰 고객은 어떤 상품을 샀든 재구매가 8~9%로 낮습니다. 상품보다 연락 시점과 혜택 방식이 먼저이고, 적립금은 3,000원처럼 작게 시작해야 새는 비용이 적습니다.</div>
+
+  <div class="sect">무엇을 운영하고 무엇을 매주 볼까</div>
+  <div class="row2">
+    <div class="panel"><span class="fno">운영 계획</span><div class="ttl">두 번째 구매 적립금 실험, 6주</div>
+      <table>
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">대상</td><td>FALL_FIRST로 첫 구매한 고객 전원, 무작위 세 그룹</td></tr>
+          <tr><td class="nm">그룹</td><td>① 3,000원, 14일 뒤 소멸 ② 3,000원, 기한 없이 누적 ③ 적립금 없음(대조군)</td></tr>
+          <tr><td class="nm">발송 시점</td><td>첫 구매 후 3일 (두 번째 구매가 7일 안에 25.6% 일어나기 전)</td></tr>
+          <tr><td class="nm">메시지</td><td>첫 구매 카테고리에 맞춘 추천 상품과 함께. 소멸형은 "14일 뒤 사라진다"를, 누적형은 "다음 구매에 그대로 쓴다"를 알림</td></tr>
+          <tr><td class="nm">표본</td><td>재구매 +5%p를 확인하려면 약 1,230명 필요 → 약 6주 (그룹당 약 400명 이상)</td></tr>
+          <tr><td class="nm">중단</td><td>알림 끄기·탈퇴가 대조군보다 늘거나, 4주차 7일 재방문 차이가 없으면 중단</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel"><span class="fno">매주 볼 지표</span><div class="ttl">그룹별로 나눠, 선행 지표부터 읽는다</div>
+      <table>
+        <thead><tr><th>지표</th><th>종류</th><th>지금</th><th>목표</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">7일 재방문율</td><td><span class="tag t-lead">선행</span></td><td class="num">8.2%</td><td>실험군 &gt; 대조군</td></tr>
+          <tr><td class="nm">적립금 사용률</td><td><span class="tag t-lead">선행</span></td><td class="num">측정 전</td><td>소멸형 vs 누적형 비교</td></tr>
+          <tr><td class="nm">30일 재구매율</td><td><span class="tag t-core">핵심</span></td><td class="num">8.6%</td><td>10.2% 이상 (본전선)</td></tr>
+          <tr><td class="nm">그룹별 1인당 이익</td><td><span class="tag t-core">핵심</span></td><td class="num">측정 전</td><td>대조군보다 높을 것</td></tr>
+          <tr><td class="nm">알림 끄기 · 탈퇴</td><td><span class="tag t-guard">가드레일</span></td><td class="num">측정 전</td><td>대조군보다 늘지 않을 것</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="fb"><div class="k">한계 (유의할 점)</div>971명은 9월 기준 사례이며, 실제 운영에서는 매주 새로 첫 구매한 고객으로 대상이 바뀝니다. 7일 재방문과 재구매는 상관 관계입니다. 재구매 시점은 6~8월 고객 기준입니다.</div>
+    <div class="fb"><div class="k">숫자를 센 기준</div>재무팀·CRM팀 합의 공식 정의. 고객 = 회원 번호, 유효 주문 = 취소·취소 전표·상쇄된 원 주문 제외, 30일 재구매 = 첫 주문 후 30일 안 유효 주문 1건 이상. 재방문 = 첫 구매 후 웹 방문 기록.</div>
+    <div class="fb"><div class="k">근거와 검증</div>마케팅팀장용 대시보드 outputs/dashboard.html과 같은 분석. 분석 코드 analysis/retention_levers.py, behavior_signals.py. 다른 계산 방법으로 다시 세어 일치 확인. 분석 도구: Claude Code (Claude Opus 5.5) + Anthropic Data 플러그인.</div>
+  </div>
+</div>
+
+<script>
+const G={g:'#35704F',gL:'#9CC1A6',gD:'#1C4430',m:'#D9A21B',mD:'#8A6408'};
+const INK='#172019',INK2='#2D3A30',GRID='#E6EDE7';
+Chart.register(ChartDataLabels);
+Chart.defaults.font.family="'Pretendard','Malgun Gothic',sans-serif";
+Chart.defaults.font.size=12;
+Chart.defaults.color=INK2;
+Chart.defaults.maintainAspectRatio=false;
+Chart.defaults.plugins.legend.display=false;
+Chart.defaults.plugins.tooltip.backgroundColor=G.gD;
+Chart.defaults.plugins.datalabels.color=INK;
+Chart.defaults.plugins.datalabels.font={weight:'800',size:12};
+const pct=v=>v.toFixed(1)+'%', won=v=>Math.round(v).toLocaleString()+'원';
+const yPct=max=>({min:0,max,grid:{color:GRID},border:{display:false},ticks:{callback:v=>v+'%',font:{size:11}}});
+const xPlain={grid:{display:false},border:{color:GRID},ticks:{font:{size:11.5,weight:'700'},color:INK}};
+const bar={borderRadius:5,borderSkipped:'start',maxBarThickness:40};
+const pad={layout:{padding:{top:16}}};
+
+// 그림 1 분포
+new Chart(d1,{type:'bar',data:{labels:['1~7일','8~14일','15~30일','31~60일','61~90일','91일~'],
+  datasets:[{data:[25.6,20.8,23.1,18.9,7.4,4.2],backgroundColor:[G.m,G.m,G.g,G.gL,G.gL,G.gL],...bar}]},
+  options:{...pad,plugins:{datalabels:{anchor:'end',align:'top',formatter:pct}},scales:{y:yPct(30),x:xPlain}}});
+
+// 그림 2 카테고리별 중앙값 (가로)
+new Chart(d2,{type:'bar',data:{labels:['바디','생활','헤어','스킨케어','메이크업'],
+  datasets:[{data:[11.1,14.7,15.1,16.0,17.8],backgroundColor:[G.m,G.g,G.g,G.g,G.g],...bar}]},
+  options:{indexAxis:'y',layout:{padding:{right:40}},plugins:{datalabels:{anchor:'end',align:'right',formatter:v=>v.toFixed(1)+'일'}},
+  scales:{x:{min:0,max:22,grid:{color:GRID},border:{display:false},ticks:{callback:v=>v+'일',font:{size:11}}},y:{grid:{display:false},ticks:{font:{size:11.5,weight:'700'},color:INK}}}}});
+
+// 그림 3 큰 대비 막대
+new Chart(d3,{type:'bar',data:{labels:['7일 안 재방문 함 (87명)','재방문 안 함 (971명)'],
+  datasets:[{data:[49.4,4.9],backgroundColor:[G.g,G.m],...bar,maxBarThickness:70}]},
+  options:{...pad,plugins:{datalabels:{anchor:'end',align:'top',formatter:pct,font:{size:15,weight:'800'}}},scales:{y:yPct(60),x:xPlain}}});
+
+// 그림 4 묶음별 재방문·재구매
+new Chart(d4,{type:'bar',data:{labels:[['6~8월','다른 경로'],['9월','쿠폰 없음'],['6~8월','소셜 (쿠폰 전)'],['9월','쿠폰 고객']],
+  datasets:[{label:'30일 재방문',data:[42.3,40.8,25.0,25.6],backgroundColor:G.gL,...bar},{label:'30일 재구매',data:[28.5,27.8,10.6,8.6],backgroundColor:[G.g,G.g,G.m,G.m],...bar}]},
+  options:{...pad,plugins:{legend:{display:true,position:'bottom',labels:{usePointStyle:true,boxWidth:8,font:{size:11.5,weight:'700'},color:INK,
+    generateLabels:()=>[{text:'30일 재방문',fillStyle:G.gL,strokeStyle:G.gL,pointStyle:'circle'},{text:'30일 재구매',fillStyle:G.g,strokeStyle:G.g,pointStyle:'circle'}]}},
+  datalabels:{anchor:'end',align:'top',formatter:pct,font:{size:11,weight:'800'}}},scales:{y:yPct(50),x:xPlain}}});
+
+// 그림 5 도넛
+new Chart(d5,{type:'doughnut',data:{labels:['스킨케어','메이크업','헤어','바디','생활'],datasets:[{data:[30.2,21.3,18.6,16.7,13.1],
+  backgroundColor:[G.gD,G.g,'#5B8C6C',G.gL,'#C9DFCD'],borderColor:'#fff',borderWidth:3}]},
+  options:{cutout:'40%',plugins:{legend:{display:true,position:'right',labels:{usePointStyle:true,boxWidth:9,font:{size:12,weight:'700'},color:INK}},
+  datalabels:{color:c=>c.dataIndex>=3?INK:'#fff',font:{weight:'800',size:13},formatter:v=>v.toFixed(1)+'%'}}}});
+
+// 그림 6 순이익
+new Chart(d6,{type:'bar',data:{labels:['+1.6%p (본전)','+3%p','+5%p'],
+  datasets:[{data:[8557,254919,606865],backgroundColor:[G.gL,G.g,G.m],...bar}]},
+  options:{...pad,plugins:{datalabels:{anchor:'end',align:'top',color:G.gD,formatter:v=>v<20000?'약 0원':'약 '+Math.round(v/10000)+'만 원'},
+  tooltip:{callbacks:{label:c=>`순이익 ${won(c.parsed.y)}`}}},
+  scales:{y:{min:0,max:800000,grid:{color:GRID},border:{display:false},ticks:{callback:v=>(v/10000)+'만'}},x:xPlain}}});
+</script>
+</body>
+</html>

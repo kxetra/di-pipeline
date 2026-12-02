@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9월 신규 고객 재구매 대시보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+<style>
+:root{
+  /* 청록 한 계열 + 강조 라즈베리 하나 */
+  --t900:#0F3236; --t800:#16454A; --t700:#1F5E5F; --t600:#2E7D78; --t400:#5FA49C; --t300:#7FB8B0; --t200:#B9DAD4; --t100:#DDEEEA; --t50:#F0F7F5;
+  --r:#C23B6B; --r-d:#9A2752; --r-l:#FBE9F0;
+  --ink:#16201F; --ink2:#2C3A39; --line:#DCE6E3; --bg:#F6F7F4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+b{font-weight:700}
+.wrap{max-width:1440px;margin:0 auto;padding:14px 16px 18px;display:flex;flex-direction:column;gap:12px}
+
+/* 머리 */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:2px 4px 0}
+.head h1{font-size:20px;font-weight:800;color:var(--t800);letter-spacing:-.3px}
+.head .meta{font-size:12.5px;color:var(--ink2);text-align:right}
+.head .meta b{color:var(--t800)}
+
+/* 결론 영역: 첫눈에 들어오는 곳 */
+.hero{background:var(--t800);color:#fff;border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:1.05fr 2fr;gap:18px;align-items:stretch}
+.hero .lead{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.hero .q{font-size:12.5px;color:var(--t200);line-height:1.5}
+.hero .q b{display:inline-block;background:var(--t600);color:#fff;border-radius:999px;padding:1px 9px;font-size:11.5px;margin-bottom:4px}
+.hero .big{font-size:21px;font-weight:800;line-height:1.4;letter-spacing:-.3px}
+.hero .big em{font-style:normal;color:#FFB3CC}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qa .c{background:#fff;border-radius:10px;padding:11px 13px;color:var(--ink2);font-size:13px}
+.qa .c .q{font-size:12.5px;font-weight:800;color:var(--t600);margin-bottom:4px}
+.qa .c .a{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:4px;line-height:1.35}
+
+/* 원인 추적 */
+.trace{display:grid;grid-template-columns:auto 1fr 1fr 1fr 1fr;gap:8px;align-items:stretch}
+.trace .tl{background:var(--t700);color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;font-size:13px;display:flex;align-items:center;line-height:1.35}
+.trace .st{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 12px;position:relative}
+.trace .st:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;transform:translateY(-50%);border-left:8px solid var(--t300);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.trace .st .k{font-size:11.5px;font-weight:800;color:var(--t600)}
+.trace .st .v{font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.35}
+.trace .st .v em{font-style:normal;color:var(--r)}
+.trace .st.key{border:2px solid var(--r);background:var(--r-l)}
+.trace .st.key .k{color:var(--r-d)}
+.panel.key{border:2px solid var(--r);box-shadow:0 0 0 4px var(--r-l)}
+.keytag{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--r);border-radius:999px;padding:1px 8px;margin-left:6px}
+
+/* 핵심 지표 */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.kpi{background:#fff;border-radius:12px;border:1px solid var(--line);padding:10px 14px}
+.kpi .l{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.kpi .v{font-size:26px;font-weight:800;color:var(--t800);letter-spacing:-.5px;line-height:1.25}
+.kpi .v.hot{color:var(--r)}
+.kpi .d{font-size:12px;color:var(--ink2)}
+.kpi .d .dn{color:var(--r-d);font-weight:800}
+
+/* 판 */
+.sect{font-size:13px;font-weight:800;color:var(--t700);padding:0 4px;margin-bottom:-4px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.panel{background:#fff;border-radius:12px;border:1px solid var(--line);padding:11px 14px;display:flex;flex-direction:column;min-width:0}
+.fno{font-size:11.5px;font-weight:800;color:var(--t600)}
+.ttl{font-weight:800;font-size:14px;line-height:1.4;color:var(--ink);margin:2px 0 6px}
+.chart{position:relative;height:170px}
+.note{font-size:12px;color:var(--ink2);margin-top:5px;line-height:1.45}
+.insight{background:var(--t100);color:var(--t900);border-radius:10px;padding:8px 14px;font-size:13.5px;font-weight:600;line-height:1.45;border-left:5px solid var(--t600)}
+.insight b{color:var(--t800);margin-right:8px}
+
+/* 큰 숫자 대비 (그림 6) */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:170px}
+.pair .s{border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center}
+.pair .s .lab{font-size:12px;font-weight:700}
+.pair .s .num{font-size:34px;font-weight:800;letter-spacing:-.6px;line-height:1.15}
+.pair .s .sub{font-size:11.5px}
+.pair .yes{background:var(--r-l);color:var(--r-d)}
+.pair .no{background:var(--t50);color:var(--t700);border:1px solid var(--t200)}
+.pair .cap{grid-column:1/-1;font-size:12px;color:var(--ink2);text-align:center;margin-top:-2px}
+
+/* 결정·지표 */
+.row2{display:grid;grid-template-columns:1.05fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--t50);color:var(--t800);font-weight:800;text-align:left;padding:5px 8px;font-size:12px;border-bottom:1px solid var(--t200)}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+td b{color:var(--ink)}
+td.nm{font-weight:800;color:var(--t800);white-space:nowrap}
+td.num{font-weight:800;color:var(--t800);white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.t-lead{background:var(--t100);color:var(--t800)}.t-core{background:var(--t200);color:var(--t900)}.t-guard{background:var(--r-l);color:var(--r-d)}.t-out{background:#fff;color:var(--t700);border:1px solid var(--t200)}
+.dno{display:inline-flex;width:18px;height:18px;border-radius:5px;background:var(--t600);color:#fff;font-size:11px;font-weight:800;align-items:center;justify-content:center;margin-right:6px}
+tr.stop .dno{background:var(--r)}tr.no .dno{background:#6B7A78}
+tr.no td{color:#4A5655}
+
+/* 아래 */
+.foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.fb{background:#fff;border-radius:12px;border:1px solid var(--line);padding:8px 12px;font-size:12px;color:var(--ink2);line-height:1.5}
+.fb .k{font-weight:800;color:var(--t800);font-size:12.5px;margin-bottom:2px}
+
+@media (max-width:1100px){.hero,.qa,.row3,.row2,.foot,.trace{grid-template-columns:1fr}.trace .st::after{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.head{flex-direction:column;align-items:flex-start}.head .meta{text-align:left}}
+@media print{body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <h1>9월 신규 고객 재구매 하락 · FALL_FIRST 캠페인 검토</h1>
+    <div class="meta">작성자 <b>AI 데이터 인텔리전스 박근아</b> · 작성일 2026년 12월 2일 · 데이터 2026-06-01 ~ 10-31 (모두마켓)</div>
+  </div>
+
+  <!-- 결론 -->
+  <div class="hero">
+    <div class="lead">
+      <div class="q"><b>검토 질문 · 마케팅팀장</b><br>9월에 처음 구매한 고객들이 8월 고객보다 재구매를 덜 한다고 들었다. 정말인가? 왜 그런가? 캠페인을 계속해야 할지 정해야 한다.</div>
+      <div class="big">재구매 하락은 사실이지만, 원인은 <em>캠페인이 데려온 고객층</em>입니다. 캠페인은 계속하되 6주 실험을 붙입니다.</div>
+    </div>
+    <div class="qa">
+      <div class="c"><div class="q">9월 고객이 정말 재구매를 덜 하는가?</div><div class="a">네, 사실입니다.</div>9월 신규 고객의 30일 재구매율은 16.7%로 8월(26.8%)보다 10.1%p 낮습니다.</div>
+      <div class="c"><div class="q">왜 그런가?</div><div class="a">들어온 고객의 구성이 달라졌습니다.</div>재구매율이 원래 낮은 소셜 광고 고객이 쿠폰으로 대거 들어와 평균을 낮췄습니다.</div>
+      <div class="c"><div class="q">캠페인을 계속해야 하나?</div><div class="a">계속하되, 조건을 붙입니다.</div>6주 재구매 실험을 하고, 정한 기준에 못 미치면 규모를 줄입니다.</div>
+    </div>
+  </div>
+
+  <!-- 원인 추적 -->
+  <div class="trace">
+    <div class="tl">원인 추적</div>
+    <div class="st"><div class="k">무엇이 떨어졌나</div><div class="v">30일 재구매율 26.8% → <em>16.7%</em><br>9월 한 달만</div></div>
+    <div class="st"><div class="k">누가 끌어내렸나</div><div class="v">쿠폰 고객 <em>57.7%</em>, 재구매율 <em>8.6%</em><br>쿠폰 없는 고객은 27.8%</div></div>
+    <div class="st key"><div class="k">왜인가 · 핵심 근거</div><div class="v">구성을 8월과 맞추면 9월도 <em>27.7%</em><br>캠페인 전 소셜 고객도 10.6%</div></div>
+    <div class="st"><div class="k">무엇으로 미리 아나</div><div class="v">첫 7일 재방문 49.4% vs 4.9%<br>선행 지표 (인과는 실험으로)</div></div>
+  </div>
+
+  <!-- 핵심 지표 -->
+  <div class="kpis">
+    <div class="kpi"><div class="l">9월 신규 30일 재구매율</div><div class="v hot">16.7%</div><div class="d">8월 26.8% 대비 <span class="dn">−10.1%p</span></div></div>
+    <div class="kpi"><div class="l">9월 신규 중 쿠폰 고객</div><div class="v hot">57.7%</div><div class="d">1,058명 · 8월 0%</div></div>
+    <div class="kpi"><div class="l">쿠폰 없는 9월 고객 재구매율</div><div class="v">27.8%</div><div class="d">8월(26.8%)과 같은 수준</div></div>
+    <div class="kpi"><div class="l">캠페인이 더 데려온 신규 고객</div><div class="v">약 1,068명</div><div class="d">평소 월 767명 → 9월 1,835명</div></div>
+    <div class="kpi"><div class="l">쿠폰 고객 1인당 광고비 손익분기</div><div class="v">9,384원</div><div class="d">이익률 30% 가정 · 넘으면 손해</div></div>
+  </div>
+
+  <!-- 무엇이 일어났나 -->
+  <div class="sect">무엇이 일어났나</div>
+  <div class="row3">
+    <div class="panel"><span class="fno">그림 1 · 재구매 추이</span><div class="ttl">6~8월 24~27%로 안정적이던 재구매율이 9월에만 16.7%로 떨어졌다</div>
+      <div class="chart"><canvas id="c1"></canvas></div><div class="note">첫 구매 월별 30일 재구매율. 10월은 관찰이 끝나지 않아 제외.</div></div>
+    <div class="panel"><span class="fno">그림 2 · 9월 신규 고객 구성</span><div class="ttl">9월 신규 고객 1,835명 중 절반 이상이 FALL_FIRST 쿠폰 고객이다</div>
+      <div class="chart"><canvas id="c2"></canvas></div><div class="note">쿠폰 고객은 모두 소셜 광고 가입자. 소셜 가입은 8월 291명에서 9월 1,939명으로 약 7배.</div></div>
+    <div class="panel"><span class="fno">그림 3 · 쿠폰 사용 여부별 재구매율</span><div class="ttl">쿠폰 없이 온 9월 고객은 8월과 같고, 쿠폰 고객만 3분의 1 수준이다</div>
+      <div class="chart"><canvas id="c3"></canvas></div><div class="note">FALL_FIRST는 20% 할인 쿠폰. 마우스를 올리면 고객 수가 보입니다.</div></div>
+  </div>
+  <div class="insight"><b>시사점</b>9월 고객 전체가 나빠진 것이 아닙니다. 재구매율이 낮은 쿠폰 고객이 절반을 넘어 평균을 끌어내렸습니다.</div>
+
+  <!-- 왜 그런가 -->
+  <div class="sect">왜 그런가 · 고객의 질이 아니라 구성의 문제</div>
+  <div class="row3">
+    <div class="panel key"><span class="fno">그림 4 · 구성 보정<span class="keytag">핵심 근거</span></span><div class="ttl">9월 고객의 구성만 8월과 같게 맞추면 재구매율은 27.7%로 8월(26.8%)과 같아진다</div>
+      <div class="chart"><canvas id="c5"></canvas></div><div class="note">9월 그룹별 재구매율은 그대로, 그룹 비중만 8월과 같다고 가정해 계산. 8월과 9월의 차이 10.1%p는 거의 전부 구성 변화로 설명됩니다.</div></div>
+    <div class="panel"><span class="fno">그림 5 · 캠페인 전 가입 경로별 재구매율</span><div class="ttl">쿠폰이 없던 6~8월에도 소셜 광고 고객의 재구매율은 10.6%였다</div>
+      <div class="chart"><canvas id="c4"></canvas></div><div class="note">6~8월 신규 2,302명. 60일 1인당 순매출도 소셜 76,119원, 다른 경로 약 10.3만~11만 원.</div></div>
+    <div class="panel"><span class="fno">그림 6 · 첫 7일 재방문과 재구매</span><div class="ttl">첫 7일 재방문은 재구매와 함께 움직이는 가장 빠른 신호다</div>
+      <div class="pair">
+        <div class="s yes"><span class="lab">7일 안에 다시 온 쿠폰 고객</span><span class="num">49.4%</span><span class="sub">87명 중 30일 안 재구매</span></div>
+        <div class="s no"><span class="lab">다시 오지 않은 쿠폰 고객</span><span class="num">4.9%</span><span class="sub">971명 중 30일 안 재구매</span></div>
+      </div>
+      <div class="note">웹 방문 기록 기준. 함께 나타나는 관계(상관)이지 인과는 아닙니다. 선행 지표로 쓰고, 재방문을 늘리면 재구매가 오르는지는 실험으로 확인합니다.</div></div>
+  </div>
+  <div class="insight"><b>시사점</b>원인은 쿠폰보다 소셜 광고가 데려오는 고객층입니다. 쿠폰 금액을 키우기보다 광고 대상과 재방문 장치를 시험하고, 첫 7일 재방문으로 효과를 빨리 읽어야 합니다.</div>
+
+  <!-- 결정과 지표 -->
+  <div class="sect">무엇을 하고 무엇을 지켜볼까</div>
+  <div class="row2">
+    <div class="panel"><span class="fno">결정 제안</span><div class="ttl">FALL_FIRST는 계속하되, 6주 실험과 중단 기준을 붙인다</div>
+      <table>
+        <thead><tr><th>무엇을</th><th>왜 · 비용과 효과</th><th>누가 · 언제</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dno">1</span><b>두 번째 구매 적립금 실험</b><br>3,000원 · 사라지는(14일) / 쌓이는(기한 없음) / 없음(대조군)</td><td>쿠폰 고객을 다시 오게 할 수 있는지 확인. 비용 약 32만~43만 원, 재구매 +1.6%p면 본전, +5%p면 약 61만 원 이익</td><td>CRM팀<br>다음 달 첫 주</td></tr>
+          <tr><td><span class="dno">2</span><b>소셜 광고 대상 실험</b><br>넓은 대상 / 재구매 고객과 비슷한 대상</td><td>원인이 소셜 광고 고객층이기 때문. 신규 고객이 월 767명 아래로 떨어지지 않는지 함께 본다</td><td>마케팅팀<br>같은 기간</td></tr>
+          <tr class="stop"><td><span class="dno">3</span><b>중단 기준</b></td><td>7일 재방문이 대조군보다 오르지 않거나, 1인당 광고비가 9,384원을 넘으면 규모를 줄인다</td><td>데이터 담당<br>매주 · 6주차 결정</td></tr>
+          <tr class="no"><td><span class="dno">4</span><b>권하지 않는 안</b></td><td>쿠폰을 10,000원으로 올리기. 이익률 20%면 재구매율이 27.9%p 올라야 본전</td><td>필요한 자료<br>재무팀 광고비·이익률</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel"><span class="fno">지켜볼 지표</span><div class="ttl">선행 지표로 빨리 읽고, 핵심 지표로 결정하고, 가드레일을 넘으면 멈춘다</div>
+      <table>
+        <thead><tr><th>지표</th><th>종류</th><th>지금</th><th>기준선</th><th>주기</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">7일 재방문율 (쿠폰 고객)</td><td><span class="tag t-lead">선행</span></td><td class="num">8.2%</td><td>실험군 &gt; 대조군</td><td>매주</td></tr>
+          <tr><td class="nm">30일 재구매율 (쿠폰 고객)</td><td><span class="tag t-core">핵심</span></td><td class="num">8.6%</td><td>10.2% 이상 (본전선)</td><td>6주차</td></tr>
+          <tr><td class="nm">신규 구매 고객 수</td><td><span class="tag t-core">핵심</span></td><td class="num">1,835명</td><td>평소 월 767명 이상</td><td>월간</td></tr>
+          <tr><td class="nm">쿠폰 고객 1인당 광고비</td><td><span class="tag t-guard">가드레일</span></td><td class="num">자료 필요</td><td>9,384원 이하</td><td>월간</td></tr>
+          <tr><td class="nm">월 활성 고객</td><td><span class="tag t-out">결과</span></td><td class="num">1,374명</td><td>천장 약 1,000~1,100명 위</td><td>월간</td></tr>
+          <tr><td class="nm">알림 끄기 · 탈퇴</td><td><span class="tag t-guard">가드레일</span></td><td class="num">측정 필요</td><td>실험 전보다 늘지 않기</td><td>매주</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="fb"><div class="k">한계 (유의할 점)</div>광고비·원가 자료가 없어 손익은 기준선까지(이익률 30% 가정). 쿠폰 고객이 모두 소셜 가입자이고 9월 소셜 비쿠폰 고객은 117명뿐이라 6~8월과 비교해 효과를 일부만 나눔. 데이터가 10/31에 끝나 재구매는 30일까지만 관찰.</div>
+    <div class="fb"><div class="k">숫자를 센 기준</div>재무팀·CRM팀 합의 공식 정의. 고객 = 회원 번호, 유효 주문 = 취소·취소 전표·상쇄된 원 주문 제외, 코호트 = 첫 유효 주문 월, 30일 재구매 = 첫 주문 후 30일 안 유효 주문 1건 이상. 30일 관찰이 끝난 달끼리 비교.</div>
+    <div class="fb"><div class="k">근거와 검증</div>상세 분석 outputs/answer.md · 메모 outputs/memo.md · 분석 코드 analysis/. 모든 숫자를 다른 계산 방법으로 다시 세어 일치 확인. FALL_FIRST 20% 할인은 판매 단가에 이미 반영됨. 분석 도구: Claude Code (Claude Opus 5.5) + Anthropic Data 플러그인.</div>
+  </div>
+</div>
+
+<script>
+const C={t:'#2E7D78',tL:'#7FB8B0',tLL:'#B9DAD4',tD:'#16454A',r:'#C23B6B'};
+const INK='#16201F',INK2='#2C3A39',GRID='#E7EEEC';
+Chart.register(ChartDataLabels);
+Chart.defaults.font.family="'Pretendard','Malgun Gothic',sans-serif";
+Chart.defaults.font.size=12;
+Chart.defaults.color=INK2;
+Chart.defaults.maintainAspectRatio=false;
+Chart.defaults.plugins.legend.display=false;
+Chart.defaults.plugins.tooltip.backgroundColor=C.tD;
+Chart.defaults.plugins.datalabels.color=INK;
+Chart.defaults.plugins.datalabels.font={weight:'800',size:12};
+const pct=v=>v.toFixed(1)+'%', won=v=>Math.round(v).toLocaleString()+'원';
+const yPct=max=>({min:0,max,grid:{color:GRID},border:{display:false},ticks:{callback:v=>v+'%',font:{size:11}}});
+const xPlain={grid:{display:false},border:{color:GRID},ticks:{font:{size:11.5,weight:'700'},color:INK}};
+const bar={borderRadius:5,borderSkipped:'start',maxBarThickness:38};
+const pad={layout:{padding:{top:16}}};
+
+// 그림 1 꺾은선
+new Chart(c1,{type:'line',data:{labels:['6월','7월','8월','9월'],datasets:[{data:[24.4,26.4,26.8,16.7],borderColor:C.t,borderWidth:2.5,tension:.25,
+  segment:{borderColor:c=>c.p1DataIndex===3?C.r:C.t},fill:{target:'origin',above:'rgba(46,125,120,.08)'},
+  pointRadius:[5,5,5,7],pointBackgroundColor:[C.t,C.t,C.t,C.r],pointBorderColor:'#fff',pointBorderWidth:2}]},
+  options:{...pad,plugins:{datalabels:{align:'top',offset:4,formatter:pct,color:c=>c.dataIndex===3?C.r:INK},
+  tooltip:{callbacks:{label:c=>`${pct(c.parsed.y)} · 고객 ${[648,830,824,1835][c.dataIndex].toLocaleString()}명`}}},scales:{y:yPct(35),x:xPlain}}});
+
+// 그림 2 도넛
+new Chart(c2,{type:'doughnut',data:{labels:['FALL_FIRST 쿠폰 고객','쿠폰 없는 고객'],datasets:[{data:[1058,777],backgroundColor:[C.r,C.t],borderColor:'#fff',borderWidth:3}]},
+  options:{cutout:'40%',layout:{padding:4},plugins:{legend:{display:true,position:'right',labels:{usePointStyle:true,boxWidth:9,font:{size:12,weight:'700'},color:INK}},
+  datalabels:{color:'#fff',textStrokeColor:'rgba(0,0,0,.25)',textStrokeWidth:2,font:{weight:'800',size:14},formatter:(v)=>[`${(v/1835*100).toFixed(1)}%`,`${v.toLocaleString()}명`],textAlign:'center'}}}});
+
+// 그림 3 막대
+new Chart(c3,{type:'bar',data:{labels:[['8월 전체','쿠폰 없음'],['9월','쿠폰 없음'],['9월','FALL_FIRST']],
+  datasets:[{data:[26.8,27.8,8.6],backgroundColor:[C.tL,C.t,C.r],...bar}]},
+  options:{...pad,plugins:{datalabels:{anchor:'end',align:'top',formatter:pct},
+  tooltip:{callbacks:{label:c=>`${pct(c.parsed.y)} · 고객 ${[824,777,1058][c.dataIndex].toLocaleString()}명`}}},scales:{y:yPct(35),x:xPlain}}});
+
+// 그림 4 가로 막대
+new Chart(c4,{type:'bar',data:{labels:['organic','search_ad','referral','social_ad'],
+  datasets:[{data:[28.9,28.0,28.0,10.6],backgroundColor:[C.t,C.t,C.t,C.r],...bar}]},
+  options:{indexAxis:'y',layout:{padding:{right:36}},plugins:{datalabels:{anchor:'end',align:'right',formatter:pct},
+  tooltip:{callbacks:{label:c=>`${pct(c.parsed.x)} · 60일 1인당 ${won([109700,103046,103561,76119][c.dataIndex])}`}}},
+  scales:{x:{min:0,max:35,grid:{color:GRID},border:{display:false},ticks:{callback:v=>v+'%',font:{size:11}}},y:{grid:{display:false},ticks:{font:{size:11.5,weight:'700'},color:INK}}}}});
+
+// 그림 5 막대 (보정)
+new Chart(c5,{type:'bar',data:{labels:['9월 실제',['9월 보정','쿠폰 기준'],['9월 보정','가입 경로'],'8월 실제'],
+  datasets:[{data:[16.7,27.8,27.7,26.8],backgroundColor:[C.r,C.t,C.t,C.tL],...bar}]},
+  options:{...pad,plugins:{datalabels:{anchor:'end',align:'top',formatter:pct}},scales:{y:yPct(35),x:xPlain}}});
+</script>
+</body>
+</html>
