@@ -1,0 +1,29 @@
+<!-- 자동 생성 파일: 직접 고치지 말 것. python export_pdf.py 로 다시 만든다. -->
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>재구매 분석 파이프라인 · 대시보드 목차</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+body{margin:0;font-family:'Pretendard','Malgun Gothic',sans-serif;background:#F6F5FA;color:#1E1B2E}
+.wrap{max-width:900px;margin:0 auto;padding:32px 20px}
+.band{background:linear-gradient(90deg,#3B1F6E,#6A3FA0);color:#fff;border-radius:14px;padding:22px 24px}
+.band h1{margin:0 0 6px;font-size:22px} .band p{margin:0;font-size:14px;opacity:.95}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+.card{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #DDD6EC;border-radius:12px;padding:16px 18px;text-decoration:none;color:#1E1B2E}
+.card:hover{border-color:#A64CB8}
+.who{font-size:13px;color:#6A3FA0;font-weight:700} .card b{font-size:16px}
+.pdf{align-self:flex-start;font-size:13px;color:#fff;background:#A64CB8;border-radius:6px;padding:3px 10px;cursor:pointer}
+.foot{margin-top:18px;font-size:13px;color:#3F3A52}
+</style></head><body><div class="wrap">
+<div class="band"><h1>재구매 분석 파이프라인 · 대시보드 목차</h1>
+<p>AI 데이터 인텔리전스 · 작성자 박근아. 카드를 누르면 화면이, "PDF로 보기"를 누르면 PDF가 열립니다.</p></div>
+<div class="grid">
+<a class="card" href="outputs/dashboard.html"><span class="who">마케팅팀장용 대시보드</span><b>신규 고객 재구매 대시보드</b><span class="pdf" onclick="event.preventDefault();location.href='outputs/pdf/dashboard.pdf'">PDF로 보기</span></a>
+<a class="card" href="outputs/dashboard_2.html"><span class="who">고객관리 담당자용 대시보드</span><b>쿠폰 고객 재방문 운영 대시보드</b><span class="pdf" onclick="event.preventDefault();location.href='outputs/pdf/dashboard_2.pdf'">PDF로 보기</span></a>
+<a class="card" href="outputs/dashboard_owner.html"><span class="who">책임자용 대시보드 (작업 절차·파이프라인·코드 읽기)</span><b>책임자 대시보드 · 재구매 파이프라인</b><span class="pdf" onclick="event.preventDefault();location.href='outputs/pdf/dashboard_owner.pdf'">PDF로 보기</span></a>
+<a class="card" href="outputs/dashboard_memo.html"><span class="who">업무 메모</span><b>FALL_FIRST 캠페인 운영 제안 메모</b><span class="pdf" onclick="event.preventDefault();location.href='outputs/pdf/dashboard_memo.pdf'">PDF로 보기</span></a>
+<a class="card" href="outputs/dashboard_changes.html"><span class="who">고친 내역</span><b>12월 2일 초안에서 파이프라인판으로 고친 내역</b><span class="pdf" onclick="event.preventDefault();location.href='outputs/pdf/dashboard_changes.pdf'">PDF로 보기</span></a>
+</div>
+<p class="foot">새 데이터가 들어오면 <b>python run_pipeline.py</b> → <b>python export_pdf.py</b> 순서로 화면·PDF·이 목차가 다시 만들어집니다.</p>
+</div></body></html>
